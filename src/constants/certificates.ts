@@ -6,7 +6,7 @@ export const certificatesData: Certificate[] = [
     name: 'Sertifikat Penghargaan Pemateri Hackathon',
     issuer: 'HIMTIF Universitas Pamulang',
     issued_at: '2026-06-18',
-    image_url: '/certificates/pemateri.webp',
+    image_url: '/certificates/pemateri-opt.webp',
     certificate_url: '',
   },
   {
@@ -14,7 +14,7 @@ export const certificatesData: Certificate[] = [
     name: 'Best Final Project - Weekly Class PM GDGoC UIN Jakarta 25.26',
     issuer: 'GDGOC UIN Syarif Hidayatullah Jakarta',
     issued_at: '2026-03-31',
-    image_url: '/certificates/Certificate_Ari Awaludin_BFP_WC PM.webp',
+    image_url: '/certificates/bfp-wc-pm.webp',
     certificate_url: '',
   },
   {
@@ -22,7 +22,7 @@ export const certificatesData: Certificate[] = [
     name: 'GDGOC Back-End Web Development Class',
     issuer: 'GDGOC UIN Syarif Hidayatullah Jakarta',
     issued_at: '2025-02-15',
-    image_url: '/certificates/gdgoc-backend-class.png',
+    image_url: '/certificates/gdgoc-backend-class.webp',
     certificate_url: '',
   },
   {
@@ -30,7 +30,7 @@ export const certificatesData: Certificate[] = [
     name: 'GDGOC UI/UX Weekly Class',
     issuer: 'GDGOC UIN Syarif Hidayatullah Jakarta',
     issued_at: '2025-02-15',
-    image_url: '/certificates/gdgoc-uiux-class.png',
+    image_url: '/certificates/gdgoc-uiux-class.webp',
     certificate_url: '',
   },
   {
@@ -38,7 +38,7 @@ export const certificatesData: Certificate[] = [
     name: 'GDGOC AI/ML Weekly Class',
     issuer: 'GDGOC UIN Syarif Hidayatullah Jakarta',
     issued_at: '2025-02-15',
-    image_url: '/certificates/gdgoc-aiml-class.jpg',
+    image_url: '/certificates/gdgoc-aiml-class.webp',
     certificate_url: '',
   },
   {
@@ -46,7 +46,7 @@ export const certificatesData: Certificate[] = [
     name: 'GDGOC Front-End Web Development Class',
     issuer: 'GDGOC UIN Syarif Hidayatullah Jakarta',
     issued_at: '2025-02-15',
-    image_url: '/certificates/gdgoc-frontend-class.jpg',
+    image_url: '/certificates/gdgoc-frontend-class.webp',
     certificate_url: '',
   },
   {
@@ -54,7 +54,7 @@ export const certificatesData: Certificate[] = [
     name: 'GDGOC Member Recognition',
     issuer: 'GDGOC UIN Syarif Hidayatullah Jakarta',
     issued_at: '2025-02-15',
-    image_url: '/certificates/gdgoc-member.jpg',
+    image_url: '/certificates/gdgoc-member.webp',
     certificate_url: '',
   }
 ];

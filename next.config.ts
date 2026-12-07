@@ -4,7 +4,7 @@ const nextConfig: NextConfig = {
   output: "export",
   experimental: {
     // Optimize imports to reduce bundle size
-    optimizePackageImports: ['lucide-react', 'date-fns', 'framer-motion', 'react-icons'],
+    optimizePackageImports: ['framer-motion', 'react-icons'],
   },
   turbopack: {
     root: process.cwd(),
@@ -13,11 +13,8 @@ const nextConfig: NextConfig = {
     removeConsole: process.env.NODE_ENV === 'production',
   },
   images: {
+    // Static export (`output: "export"`) requires unoptimized images; pre-optimized WebP assets live in `public/`
     unoptimized: true,
-    formats: ['image/avif', 'image/webp'],
-    minimumCacheTTL: 31536000,
-    deviceSizes: [640, 750, 828, 1080, 1200, 1920, 2048, 3840],
-    imageSizes: [16, 32, 48, 64, 96, 128, 256, 384],
     remotePatterns: [
       {
         protocol: "https",
