@@ -1,10 +1,9 @@
 'use client';
 
 import { useState, useEffect } from 'react';
-import { motion, useScroll, useTransform } from 'framer-motion';
+import { motion } from 'framer-motion';
 import { clsx } from 'clsx';
 import ThemeToggle from './ThemeToggle';
-import Link from 'next/link';
 import NavLink from './NavLink';
 import dynamic from 'next/dynamic';
 import BrandLogo from './BrandLogo';
@@ -25,10 +24,36 @@ export default function Navbar() {
 
   useEffect(() => {
     setMounted(true);
-    const handleScroll = () => setScrolled(window.scrollY > 20);
+    const handleScroll = () => {
+      const isScrolled = window.scrollY > 20;
+      setScrolled((prev) => (prev !== isScrolled ? isScrolled : prev));
+    };
+    handleScroll();
     window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
+
+  useEffect(() => {
+    if (!isHome) return;
+    const sectionIds = ['hero', 'about', 'portfolio', 'certificates'];
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            setActiveLink(entry.target.id);
+          }
+        }
+      },
+      { rootMargin: '-40% 0px -55% 0px', threshold: 0 }
+    );
+
+    for (const id of sectionIds) {
+      const el = document.getElementById(id);
+      if (el) observer.observe(el);
+    }
+
+    return () => observer.disconnect();
+  }, [isHome]);
 
   const navLinks = [
     { id: 'hero', label: 'Home' },
@@ -50,18 +75,10 @@ export default function Navbar() {
     <>
       <div className="fixed top-0 left-0 w-full z-50">
         {/* Top accent bar — neon yellow, like the ClipFun marquee bar */}
-        <motion.div
-          initial={{ scaleX: 0 }}
-          animate={{ scaleX: 1 }}
-          transition={{ duration: 0.6, ease: 'easeOut' }}
-          className="w-full h-[3px] bg-[#CCFF00] origin-left"
-        />
+        <div className="w-full h-[3px] bg-[#CCFF00]" />
 
         {/* Main nav bar */}
-        <motion.nav
-          initial={{ y: -60, opacity: 0 }}
-          animate={{ y: 0, opacity: 1 }}
-          transition={{ delay: 0.1, duration: 0.5, ease: 'easeOut' }}
+        <nav
           className={clsx(
             'w-full px-5 md:px-10 py-3 flex items-center justify-between transition-all duration-300',
             scrolled
@@ -149,18 +166,20 @@ export default function Navbar() {
               />
             </motion.button>
           </div>
-        </motion.nav>
+        </nav>
       </div>
 
-      <MobileMenu
-        isOpen={menuOpen}
-        navLinks={navLinks}
-        activeLink={activeLink}
-        isHome={isHome}
-        onLinkClick={handleLinkClick}
-        onSetActive={setActiveLink}
-        onClose={() => setMenuOpen(false)}
-      />
+      {menuOpen && (
+        <MobileMenu
+          isOpen={menuOpen}
+          navLinks={navLinks}
+          activeLink={activeLink}
+          isHome={isHome}
+          onLinkClick={handleLinkClick}
+          onSetActive={setActiveLink}
+          onClose={() => setMenuOpen(false)}
+        />
+      )}
     </>
   );
 }

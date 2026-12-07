@@ -1,6 +1,5 @@
 'use client';
 
-import { motion } from 'framer-motion';
 import { Certificate } from '@/types/certificate';
 import CertificateCard from './CertificateCard';
 
@@ -11,36 +10,31 @@ interface CertificateSliderProps {
   onCardClick: (cert: Certificate) => void;
 }
 
-export default function CertificateSlider({ 
-  certificates, 
-  direction = 'left', 
-  speed = 20,
-  onCardClick 
+export default function CertificateSlider({
+  certificates,
+  direction = 'left',
+  speed = 40,
+  onCardClick,
 }: CertificateSliderProps) {
-  // Seamless loop by duplicating content
-  const duplicatedCertificates = [...certificates, ...certificates, ...certificates];
+  // Seamless loop with 2x duplication on GPU-composited CSS marquee
+  const duplicatedCertificates = [...certificates, ...certificates];
 
   return (
-    <div className="overflow-hidden flex w-full py-8 my-4">
-      <motion.div
-        className="flex"
-        animate={{
-          x: direction === 'left' ? ['0%', '-50%'] : ['-50%', '0%'],
-        }}
-        transition={{
-          repeat: Infinity,
-          ease: 'linear',
-          duration: speed,
-        }}
+    <div className="overflow-hidden flex w-full py-8 my-4 group/marquee">
+      <div
+        className={`flex w-max ${
+          direction === 'left' ? 'animate-marquee-left' : 'animate-marquee-right'
+        } group-hover/marquee:[animation-play-state:paused] will-change-transform`}
+        style={{ animationDuration: `${speed}s` }}
       >
         {duplicatedCertificates.map((cert, index) => (
-          <CertificateCard 
-            key={`${cert.id}-${index}`} 
-            certificate={cert} 
+          <CertificateCard
+            key={`${cert.id}-${index}`}
+            certificate={cert}
             onClick={onCardClick}
           />
         ))}
-      </motion.div>
+      </div>
     </div>
   );
 }

@@ -7,7 +7,7 @@ import { Certificate } from '@/types/certificate';
 import { entryVariants } from '@/utils/animation';
 
 const CertificateSlider = dynamic(() => import('./CertificateSlider'), {
-  loading: () => <div className="w-full h-40 bg-shimmer rounded-xl" />,
+  loading: () => <div className="w-full min-h-[560px] bg-shimmer rounded-xl" />,
   ssr: false
 });
 
@@ -67,10 +67,12 @@ export default function CertificateSection({ certificates }: CertificateSectionP
         </div>
       </div>
 
-      <CertificateModal 
-        certificate={selectedCert} 
-        onClose={() => setSelectedCert(null)} 
-      />
+      {selectedCert && (
+        <CertificateModal
+          certificate={selectedCert}
+          onClose={() => setSelectedCert(null)}
+        />
+      )}
     </section>
   );
 }

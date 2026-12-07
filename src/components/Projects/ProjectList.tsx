@@ -42,12 +42,8 @@ export default function ProjectList({ projects }: ProjectListProps) {
   const paginatedProjects = filteredProjects.slice(0, page * ITEMS_PER_PAGE);
   const hasMore = page < totalPages;
 
-  // Mouse tracking for spotlight effect
-  // Mouse tracking moved to individual ProjectCard components for performance
-  const handleMouseMove = () => {};
-
   return (
-    <div onMouseMove={handleMouseMove} className="w-full">
+    <div className="w-full">
       {/* Search & Category Filter - Brutalist */}
       <div className="flex flex-col items-center gap-10 mb-20">
         {/* Search Bar */}
@@ -143,11 +139,13 @@ export default function ProjectList({ projects }: ProjectListProps) {
         </div>
       )}
 
-      <ProjectModal
-        project={selectedProject}
-        isOpen={!!selectedProject}
-        onClose={() => setSelectedProject(null)}
-      />
+      {selectedProject && (
+        <ProjectModal
+          project={selectedProject}
+          isOpen={true}
+          onClose={() => setSelectedProject(null)}
+        />
+      )}
     </div>
   );
 }

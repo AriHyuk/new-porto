@@ -5,6 +5,7 @@ import Image from 'next/image';
 import { socialLinks, contactInfo } from '@/constants/about';
 import { FaDownload } from 'react-icons/fa';
 import { useRef } from 'react';
+import profileAvatar from '../../../public/images/profile/avatar.webp';
 
 export default function ProfileCard() {
   const cardRef = useRef<HTMLDivElement>(null);
@@ -54,12 +55,11 @@ export default function ProfileCard() {
             style={{ x: imgX, y: imgY }}
           >
             <Image
-              src="/images/profile/avatar.jpeg"
+              src={profileAvatar}
               alt="Ari Awaludin"
               fill
               className="object-cover group-hover:scale-105 transition-transform duration-500 grayscale hover:grayscale-0"
               sizes="(max-width: 768px) 128px, 144px"
-              priority
               onError={(e) => {
                 const target = e.target as HTMLImageElement;
                 target.src = 'https://ui-avatars.com/api/?name=Ari+Awaludin&background=000&color=fff';

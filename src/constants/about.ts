@@ -3,10 +3,10 @@ import { FaGithub, FaLinkedin, FaTwitter, FaEnvelope, FaMapMarkerAlt, FaPhone } 
 import { 
   SiJavascript, SiTypescript, SiReact, SiNextdotjs, 
   SiTailwindcss, SiNodedotjs, SiSupabase, SiPostgresql, 
-  SiDocker, SiGo, SiKotlin, SiLaravel, SiGooglecloud,
-  SiNotion, SiJira, SiTrello, SiFramer
+  SiDocker, SiGo, SiLaravel, SiGooglecloud,
+  SiJira, SiFramer
 } from 'react-icons/si';
-import { VscBeaker, VscChecklist } from 'react-icons/vsc';
+import { VscChecklist } from 'react-icons/vsc';
 import { TbTestPipe } from 'react-icons/tb';
 
 export interface SocialLink {

@@ -1,6 +1,6 @@
 'use client';
 
-import { motion, useScroll, useSpring, useTransform, AnimatePresence } from 'framer-motion';
+import { motion, useScroll, useSpring, AnimatePresence } from 'framer-motion';
 import { containerVariants } from '@/utils/animation';
 import { useRef, useState, useMemo } from 'react';
 import { Experience } from '@/constants/about';
@@ -24,8 +24,6 @@ export default function ExperienceTab({ experiences }: ExperienceTabProps) {
     damping: 30,
     restDelta: 0.001
   });
-
-  const heightTransform = useTransform(pathValue, [0, 1], ["0%", "100%"]);
 
   const filters = useMemo(() => {
     if (!experiences) return ['All'];
@@ -74,9 +72,9 @@ export default function ExperienceTab({ experiences }: ExperienceTabProps) {
         
         {/* Animated Progress Line */}
         <motion.div 
-          className="absolute top-0 left-[1.625rem] sm:left-[1.625rem] md:left-1/2 md:-translate-x-px w-1 z-10 origin-top"
+          className="absolute inset-y-0 left-[1.625rem] sm:left-[1.625rem] md:left-1/2 md:-translate-x-px w-1 z-10 origin-top will-change-transform"
           style={{ 
-            height: heightTransform,
+            scaleY: pathValue,
             backgroundColor: hoveredColor || '#2B5CE6',
           }}
         />

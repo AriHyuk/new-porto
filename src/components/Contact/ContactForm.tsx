@@ -6,7 +6,7 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { motion, AnimatePresence } from 'framer-motion';
 import { sendContactMessage } from '@/lib/contact';
 import { CollaborationSchema, type CollaborationFormData } from '@/lib/validations/contact';
-import { toast } from 'react-hot-toast';
+import { toast, Toaster } from 'react-hot-toast';
 import { FaPaperPlane, FaCheckCircle, FaExclamationCircle } from 'react-icons/fa';
 
 const categories = [
@@ -69,36 +69,41 @@ export default function ContactForm() {
 
   if (isSuccess) {
     return (
-      <motion.div 
-        initial={{ opacity: 0, scale: 0.9 }}
-        animate={{ opacity: 1, scale: 1 }}
-        exit={{ opacity: 0, scale: 0.9 }}
-        className="flex flex-col items-center justify-center py-12 px-4 text-center h-full min-h-[400px] border-4 border-black dark:border-white bg-[#CCFF00] dark:bg-[#0F1117] shadow-[12px_12px_0px_rgba(0,0,0,1)]"
-      >
+      <>
+        <Toaster position="bottom-right" />
         <motion.div 
-          initial={{ scale: 0 }}
-          animate={{ scale: 1 }}
-          transition={{ type: "spring", stiffness: 200, damping: 10 }}
-          className="w-24 h-24 bg-white dark:bg-[#2B5CE6] border-4 border-black dark:border-white flex items-center justify-center shadow-[8px_8px_0px_rgba(0,0,0,1)] dark:shadow-[8px_8px_0px_rgba(255,255,255,1)] mb-8"
+          initial={{ opacity: 0, scale: 0.9 }}
+          animate={{ opacity: 1, scale: 1 }}
+          exit={{ opacity: 0, scale: 0.9 }}
+          className="flex flex-col items-center justify-center py-12 px-4 text-center h-full min-h-[400px] border-4 border-black dark:border-white bg-[#CCFF00] dark:bg-[#0F1117] shadow-[12px_12px_0px_rgba(0,0,0,1)]"
         >
-          <FaCheckCircle className="text-black dark:text-white text-5xl" />
+          <motion.div 
+            initial={{ scale: 0 }}
+            animate={{ scale: 1 }}
+            transition={{ type: "spring", stiffness: 200, damping: 10 }}
+            className="w-24 h-24 bg-white dark:bg-[#2B5CE6] border-4 border-black dark:border-white flex items-center justify-center shadow-[8px_8px_0px_rgba(0,0,0,1)] dark:shadow-[8px_8px_0px_rgba(255,255,255,1)] mb-8"
+          >
+            <FaCheckCircle className="text-black dark:text-white text-5xl" />
+          </motion.div>
+          <h3 className="text-4xl font-black text-black dark:text-white mb-4 tracking-tight uppercase">Message Sent!</h3>
+          <p className="text-black dark:text-gray-300 max-w-md text-lg mb-8 leading-relaxed font-bold border-l-4 border-black dark:border-white pl-4">
+            Thank you for reaching out. I'll review your project details and get back to you within 24 hours.
+          </p>
+          <button 
+            onClick={() => setIsSuccess(false)}
+            className="px-10 py-4 bg-black dark:bg-white border-2 border-transparent text-white dark:text-black font-black uppercase tracking-widest text-xs transition-all duration-300 hover:-translate-y-1 hover:-translate-x-1 hover:shadow-[4px_4px_0px_rgba(0,0,0,0.5)] dark:hover:shadow-[4px_4px_0px_rgba(255,255,255,0.5)]"
+          >
+            Send Another Message
+          </button>
         </motion.div>
-        <h3 className="text-4xl font-black text-black dark:text-white mb-4 tracking-tight uppercase">Message Sent!</h3>
-        <p className="text-black dark:text-gray-300 max-w-md text-lg mb-8 leading-relaxed font-bold border-l-4 border-black dark:border-white pl-4">
-          Thank you for reaching out. I'll review your project details and get back to you within 24 hours.
-        </p>
-        <button 
-          onClick={() => setIsSuccess(false)}
-          className="px-10 py-4 bg-black dark:bg-white border-2 border-transparent text-white dark:text-black font-black uppercase tracking-widest text-xs transition-all duration-300 hover:-translate-y-1 hover:-translate-x-1 hover:shadow-[4px_4px_0px_rgba(0,0,0,0.5)] dark:hover:shadow-[4px_4px_0px_rgba(255,255,255,0.5)]"
-        >
-          Send Another Message
-        </button>
-      </motion.div>
+      </>
     );
   }
 
   return (
-    <form onSubmit={handleSubmit(onSubmit)} className="space-y-10">
+    <>
+      <Toaster position="bottom-right" />
+      <form onSubmit={handleSubmit(onSubmit)} className="space-y-10">
       {/* Honeypot Field */}
       <div className="hidden pointer-events-none opacity-0" aria-hidden="true">
         <input
@@ -271,6 +276,7 @@ export default function ContactForm() {
           </>
         )}
       </motion.button>
-    </form>
+      </form>
+    </>
   );
 }

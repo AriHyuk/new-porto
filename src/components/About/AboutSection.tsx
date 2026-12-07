@@ -1,14 +1,20 @@
 'use client';
 
 import { useState } from 'react';
+import dynamic from 'next/dynamic';
 import { motion, AnimatePresence } from 'framer-motion';
 import ProfileCard from './ProfileCard';
 import AboutStats from './AboutStats';
 import SkillsTab from './Tabs/SkillsTab';
-import ExperienceTab from './Tabs/ExperienceTab';
-import ServicesTab from './Tabs/ServicesTab';
-import MouseFollower from './MouseFollower';
 import { containerVariants, tabVariants, entryVariants } from '@/utils/animation';
+
+const ExperienceTab = dynamic(() => import('./Tabs/ExperienceTab'), {
+  loading: () => <div className="w-full min-h-[420px] bg-shimmer" />,
+});
+
+const ServicesTab = dynamic(() => import('./Tabs/ServicesTab'), {
+  loading: () => <div className="w-full min-h-[420px] bg-shimmer" />,
+});
 
 interface AboutSectionProps {
   experiences: any[];
@@ -39,8 +45,6 @@ export default function AboutSection({ experiences, skills }: AboutSectionProps)
 
   return (
     <section id="about" className="py-20 md:py-32 relative overflow-hidden bg-[#F5F0E8] dark:bg-[#0F1117] border-t-2 border-black dark:border-white transition-colors duration-500">
-      <MouseFollower />
-
       <div className="container mx-auto px-4 lg:px-12 relative z-10">
         <motion.div
           className="text-center mb-16 md:mb-20"

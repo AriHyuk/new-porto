@@ -1,18 +1,44 @@
 'use client';
 
+import { useEffect, useRef, useState } from 'react';
 import { motion } from 'framer-motion';
 import dynamic from 'next/dynamic';
 import { entryVariants } from '@/utils/animation';
 import ContactInfo from './ContactInfo';
 
+const FormSkeleton = () => (
+  <div className="w-full min-h-[640px] border-4 border-black bg-gray-100 dark:bg-gray-800 animate-pulse" />
+);
+
 const ContactForm = dynamic(() => import('./ContactForm'), {
-  loading: () => <div className="w-full h-[400px] border-4 border-black bg-gray-100 dark:bg-gray-800 animate-pulse" />,
+  loading: () => <FormSkeleton />,
   ssr: false
 });
 
 export default function ContactSection() {
+  const sectionRef = useRef<HTMLElement>(null);
+  const [shouldLoadForm, setShouldLoadForm] = useState(false);
+
+  useEffect(() => {
+    const el = sectionRef.current;
+    if (!el || shouldLoadForm) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          setShouldLoadForm(true);
+          observer.disconnect();
+        }
+      },
+      { rootMargin: '300px' }
+    );
+
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [shouldLoadForm]);
+
   return (
-    <section id="contact" className="py-20 md:py-32 relative overflow-hidden bg-[#CCFF00] dark:bg-[#0F1117] border-t-4 border-black dark:border-white transition-colors duration-500">
+    <section ref={sectionRef} id="contact" className="py-20 md:py-32 relative overflow-hidden bg-[#CCFF00] dark:bg-[#0F1117] border-t-4 border-black dark:border-white transition-colors duration-500">
       <div className="container mx-auto px-4 lg:px-8 relative z-10">
         <motion.div
           className="text-center mb-16 md:mb-24"
@@ -69,7 +95,7 @@ export default function ContactSection() {
               <p className="text-black dark:text-gray-300 font-bold text-lg leading-relaxed">I&apos;m currently accepting elit-tier projects for 2026.</p>
             </div>
             
-            <ContactForm />
+            {shouldLoadForm ? <ContactForm /> : <FormSkeleton />}
           </div>
         </div>
       </div>

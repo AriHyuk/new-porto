@@ -1,6 +1,5 @@
 'use client';
 
-import { Link as ScrollLink } from 'react-scroll';
 import Link from 'next/link';
 import { clsx } from 'clsx';
 import { motion } from 'framer-motion';
@@ -47,20 +46,19 @@ export default function NavLink({ to, label, isActive, isHome, onClick, onSetAct
 
   return (
     <div className="relative">
-      <ScrollLink
-        to={to}
+      <a
         href={`#${to}`}
-        spy={true}
-        smooth={true}
-        duration={500}
-        offset={-70}
         className={baseClass}
-        onClick={onClick}
-        onSetActive={() => onSetActive(to)}
+        onClick={(e) => {
+          e.preventDefault();
+          onSetActive(to);
+          onClick?.();
+          document.getElementById(to)?.scrollIntoView({ behavior: 'smooth' });
+        }}
       >
         {label}
         {activeIndicator}
-      </ScrollLink>
+      </a>
     </div>
   );
 }

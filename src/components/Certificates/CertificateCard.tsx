@@ -1,6 +1,5 @@
 'use client';
 
-import { motion } from 'framer-motion';
 import Image from 'next/image';
 import { Certificate } from '@/types/certificate';
 import { useState } from 'react';
@@ -21,8 +20,8 @@ export default function CertificateCard({ certificate, onClick }: CertificateCar
   const [imgSrc, setImgSrc] = useState(getInitialImage());
 
   return (
-    <motion.div
-      className="relative w-[320px] h-[220px] mx-5 cursor-pointer group border-4 border-black dark:border-white bg-white dark:bg-black shadow-[8px_8px_0px_rgba(0,0,0,1)] dark:shadow-[8px_8px_0px_rgba(255,255,255,1)] transition-all duration-300 hover:-translate-y-2 hover:-translate-x-2 hover:shadow-[16px_16px_0px_rgba(0,0,0,1)] dark:hover:shadow-[16px_16px_0px_rgba(255,255,255,1)]"
+    <div
+      className="relative w-[320px] h-[220px] mx-5 shrink-0 cursor-pointer group border-4 border-black dark:border-white bg-white dark:bg-black shadow-[8px_8px_0px_rgba(0,0,0,1)] dark:shadow-[8px_8px_0px_rgba(255,255,255,1)] transition-all duration-300 hover:-translate-y-2 hover:-translate-x-2 hover:shadow-[16px_16px_0px_rgba(0,0,0,1)] dark:hover:shadow-[16px_16px_0px_rgba(255,255,255,1)]"
       onClick={() => onClick(certificate)}
       role="button"
       tabIndex={0}
@@ -60,6 +59,6 @@ export default function CertificateCard({ certificate, onClick }: CertificateCar
            </div>
         </div>
       </div>
-    </motion.div>
+    </div>
   );
 }

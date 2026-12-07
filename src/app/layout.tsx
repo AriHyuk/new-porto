@@ -1,7 +1,6 @@
 import { Inter } from 'next/font/google';
 import './globals.css';
 import { Providers } from './providers';
-import { Toaster } from 'react-hot-toast';
 import VisualEffects from '@/components/UI/VisualEffects';
 import { Metadata } from 'next';
 import { getRootJsonLd } from '@/lib/jsonld';
@@ -72,10 +71,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body className={`${inter.className} antialiased selection:bg-[#CCFF00] selection:text-black`} suppressHydrationWarning>
         <Providers>
           <VisualEffects />
-          <main className="min-h-screen bg-[#F5F0E8] dark:bg-[#0F1117] transition-colors overflow-x-hidden">
+          <div className="min-h-screen bg-[#F5F0E8] dark:bg-[#0F1117] transition-colors overflow-x-hidden">
             {children}
-          </main>
-          <Toaster position="bottom-right" />
+          </div>
         </Providers>
       </body>
     </html>

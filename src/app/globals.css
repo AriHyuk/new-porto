@@ -12,6 +12,36 @@
     100% { background-position: 0% 50%; }
   }
 
+  @keyframes shimmer {
+    0% { background-position: -200% 0; }
+    100% { background-position: 200% 0; }
+  }
+
+  @keyframes float-slow {
+    0%, 100% { transform: translate3d(0, 0, 0) rotate(12deg); }
+    50% { transform: translate3d(0, -8px, 0) rotate(20deg); }
+  }
+
+  @keyframes float-pulse {
+    0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+    50% { transform: translate3d(0, -6px, 0) scale(1.15); }
+  }
+
+  @keyframes float-spin {
+    0%, 100% { transform: rotate(45deg); opacity: 0.4; }
+    50% { transform: rotate(90deg); opacity: 0.8; }
+  }
+
+  @keyframes marquee-left {
+    0% { transform: translate3d(0, 0, 0); }
+    100% { transform: translate3d(-50%, 0, 0); }
+  }
+
+  @keyframes marquee-right {
+    0% { transform: translate3d(-50%, 0, 0); }
+    100% { transform: translate3d(0, 0, 0); }
+  }
+
   --animate-shimmer: shimmer 3s infinite linear;
   --animate-gradient-x: gradient-x 15s ease infinite;
 }
@@ -82,5 +112,37 @@
 
 .dark .custom-scrollbar {
   scrollbar-color: rgba(255, 255, 255, 0.2) transparent;
+}
+
+.hero-shape-float-1 {
+  animation: float-slow 4s ease-in-out infinite;
+}
+
+.hero-shape-float-2 {
+  animation: float-pulse 3s ease-in-out 0.8s infinite;
+}
+
+.hero-shape-float-3 {
+  animation: float-spin 5s ease-in-out 1.2s infinite;
+}
+
+.animate-marquee-left {
+  animation: marquee-left 40s linear infinite;
+}
+
+.animate-marquee-right {
+  animation: marquee-right 50s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-shape-float-1,
+  .hero-shape-float-2,
+  .hero-shape-float-3,
+  .animate-marquee-left,
+  .animate-marquee-right,
+  .animate-shimmer,
+  .animate-gradient-x {
+    animation-play-state: paused !important;
+  }
 }
 
