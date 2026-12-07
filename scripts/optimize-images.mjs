@@ -27,7 +27,8 @@ for (const item of targets) {
   const destPath = path.resolve(item.dest);
 
   if (!fs.existsSync(srcPath)) {
-    throw new Error(`Source image missing: ${item.src}`);
+    console.log(`Skipping ${item.src} (source file not found)`);
+    continue;
   }
 
   const beforeSize = fs.statSync(srcPath).size;
