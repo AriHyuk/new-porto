@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import { motion } from 'framer-motion';
+import { m } from 'framer-motion';
 import dynamic from 'next/dynamic';
 import { entryVariants } from '@/utils/animation';
 import ContactInfo from './ContactInfo';
@@ -40,7 +40,7 @@ export default function ContactSection() {
   return (
     <section ref={sectionRef} id="contact" className="py-20 md:py-32 relative overflow-hidden bg-[#CCFF00] dark:bg-[#0F1117] border-t-4 border-black dark:border-white transition-colors duration-500">
       <div className="container mx-auto px-4 lg:px-8 relative z-10">
-        <motion.div
+        <m.div
           className="text-center mb-16 md:mb-24"
           variants={entryVariants}
           initial="hidden"
@@ -55,13 +55,13 @@ export default function ContactSection() {
             Have a game-changing idea? I&apos;m ready to provide the technical expertise to make it happen. 
             Let&apos;s discuss how we can create something extraordinary together.
           </div>
-        </motion.div>
+        </m.div>
 
         <div className="max-w-7xl mx-auto flex flex-col lg:flex-row bg-white dark:bg-black border-4 border-black dark:border-white shadow-[16px_16px_0px_rgba(0,0,0,1)] dark:shadow-[16px_16px_0px_rgba(255,255,255,1)] transition-colors duration-500">
           {/* Visual Side - Elite Presentation */}
           <div className="lg:w-[40%] bg-[#F5F0E8] dark:bg-[#1a1c23] p-8 md:p-12 lg:p-16 flex flex-col justify-center relative group border-b-4 lg:border-b-0 lg:border-r-4 border-black dark:border-white">
             <div className="relative z-10">
-              <motion.div
+              <m.div
                 initial={{ opacity: 0, y: 30 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
@@ -81,7 +81,7 @@ export default function ContactSection() {
                 <div className="mt-auto w-full">
                     <ContactInfo />
                 </div>
-              </motion.div>
+              </m.div>
             </div>
           </div>
 

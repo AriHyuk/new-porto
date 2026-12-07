@@ -2,7 +2,7 @@
 
 import { Fragment, useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
-import { AnimatePresence, motion } from 'framer-motion';
+import { AnimatePresence, m } from 'framer-motion';
 import { FaTimes, FaExclamationTriangle } from 'react-icons/fa';
 import clsx from 'clsx';
 
@@ -52,7 +52,7 @@ export default function Modal({
       {isOpen && (
         <Fragment>
           {/* Backdrop */}
-          <motion.div
+          <m.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
@@ -63,7 +63,7 @@ export default function Modal({
 
           {/* Modal Container */}
           <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6">
-            <motion.div
+            <m.div
               initial={{ opacity: 0, scale: 0.95, y: 20 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.95, y: 20 }}
@@ -142,7 +142,7 @@ export default function Modal({
                   )}
                 </div>
               </div>
-            </motion.div>
+            </m.div>
           </div>
         </Fragment>
       )}

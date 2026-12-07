@@ -1,6 +1,6 @@
 'use client';
 
-import { motion } from 'framer-motion';
+import { m } from 'framer-motion';
 import Image from 'next/image';
 import Link from 'next/link';
 import SkillIcon, { getSkillColor } from '@/components/UI/SkillIcon';
@@ -10,18 +10,16 @@ import { itemVariants } from '@/utils/animation';
 interface ProjectCardProps {
   project: Project;
   onClick?: () => void;
-  layoutId?: string;
 }
 
 const normalizeTechKey = (tech: string): string =>
   tech.toLowerCase().replace(/[\s.]+/g, '');
 
-export default function ProjectCard({ project, onClick, layoutId }: ProjectCardProps) {
+export default function ProjectCard({ project, onClick }: ProjectCardProps) {
   if (!project) return null;
 
   return (
-    <motion.div
-      layoutId={layoutId}
+    <m.div
       className="group relative h-full flex flex-col cursor-pointer bg-white dark:bg-[#1a1c23] border-2 border-black dark:border-white transition-all duration-150 overflow-hidden shadow-[4px_4px_0px_rgba(0,0,0,1)] dark:shadow-[4px_4px_0px_rgba(255,255,255,0.2)] hover:translate-y-[-2px] hover:translate-x-[-2px] hover:shadow-[6px_6px_0px_rgba(0,0,0,1)] dark:hover:shadow-[6px_6px_0px_rgba(255,255,255,0.3)]"
       variants={itemVariants}
       onClick={onClick}
@@ -88,6 +86,6 @@ export default function ProjectCard({ project, onClick, layoutId }: ProjectCardP
           </Link>
         </div>
       </div>
-    </motion.div>
+    </m.div>
   );
 }

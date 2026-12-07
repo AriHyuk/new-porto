@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import dynamic from 'next/dynamic';
-import { motion, AnimatePresence } from 'framer-motion';
+import { m, AnimatePresence } from 'framer-motion';
 import ProfileCard from './ProfileCard';
 import AboutStats from './AboutStats';
 import SkillsTab from './Tabs/SkillsTab';
@@ -46,7 +46,7 @@ export default function AboutSection({ experiences, skills }: AboutSectionProps)
   return (
     <section id="about" className="py-20 md:py-32 relative overflow-hidden bg-[#F5F0E8] dark:bg-[#0F1117] border-t-2 border-black dark:border-white transition-colors duration-500">
       <div className="container mx-auto px-4 lg:px-12 relative z-10">
-        <motion.div
+        <m.div
           className="text-center mb-16 md:mb-20"
           variants={entryVariants}
           initial="hidden"
@@ -59,7 +59,7 @@ export default function AboutSection({ experiences, skills }: AboutSectionProps)
           <h2 className="text-5xl md:text-7xl lg:text-[6rem] font-black mb-6 md:mb-8 text-black dark:text-white tracking-tighter leading-[0.9] uppercase">
             The Engineer <br className="md:hidden" /> <span className="text-[#2B5CE6] dark:text-[#5b82ff]">Behind</span>
           </h2>
-        </motion.div>
+        </m.div>
 
         {/* Dashboard Grid Integration */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
@@ -72,7 +72,7 @@ export default function AboutSection({ experiences, skills }: AboutSectionProps)
           </div>
 
           {/* Right Block: Stats & Tabs */}
-          <motion.div 
+          <m.div 
             className="lg:col-span-8 space-y-8"
             variants={containerVariants}
             initial="hidden"
@@ -106,7 +106,7 @@ export default function AboutSection({ experiences, skills }: AboutSectionProps)
               {/* Tab Content Area */}
               <div className="flex-1">
                 <AnimatePresence mode="wait">
-                  <motion.div
+                  <m.div
                     key={activeTab}
                     variants={tabVariants}
                     initial="hidden"
@@ -115,11 +115,11 @@ export default function AboutSection({ experiences, skills }: AboutSectionProps)
                     className="w-full"
                   >
                     {renderTabContent()}
-                  </motion.div>
+                  </m.div>
                 </AnimatePresence>
               </div>
             </div>
-          </motion.div>
+          </m.div>
         </div>
       </div>
     </section>

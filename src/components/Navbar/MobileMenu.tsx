@@ -1,11 +1,9 @@
 'use client';
 
 import Link from 'next/link';
-import { motion, AnimatePresence } from 'framer-motion';
+import { m, AnimatePresence } from 'framer-motion';
 import NavLink from './NavLink';
 import BrandLogo from './BrandLogo';
-import { clsx } from 'clsx';
-import { usePathname } from 'next/navigation';
 
 interface MobileMenuProps {
   isOpen: boolean;
@@ -26,14 +24,12 @@ export default function MobileMenu({
   onSetActive,
   onClose,
 }: MobileMenuProps) {
-  const pathname = usePathname();
-
   return (
     <AnimatePresence>
       {isOpen && (
         <>
           {/* Backdrop */}
-          <motion.div
+          <m.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
@@ -42,7 +38,7 @@ export default function MobileMenu({
           />
 
           {/* Drawer */}
-          <motion.div
+          <m.div
             initial={{ x: '100%' }}
             animate={{ x: 0 }}
             exit={{ x: '100%' }}
@@ -60,7 +56,7 @@ export default function MobileMenu({
             {/* Links */}
             <div className="flex flex-col px-6 py-6 gap-1 flex-1">
               {navLinks.map((link, i) => (
-                <motion.div
+                <m.div
                   key={link.id}
                   initial={{ x: 30, opacity: 0 }}
                   animate={{ x: 0, opacity: 1 }}
@@ -75,32 +71,12 @@ export default function MobileMenu({
                     onClick={() => onLinkClick(link.id)}
                     onSetActive={onSetActive}
                   />
-                </motion.div>
+                </m.div>
               ))}
-
-              {/* <motion.div
-                initial={{ x: 30, opacity: 0 }}
-                animate={{ x: 0, opacity: 1 }}
-                transition={{ delay: navLinks.length * 0.06, duration: 0.3 }}
-                className="border-b border-black/8 dark:border-white/8 py-3"
-              >
-                <Link
-                  href="/blog"
-                  onClick={onClose}
-                  className={clsx(
-                    'text-xs font-black uppercase tracking-widest transition-colors',
-                    pathname === '/blog'
-                      ? 'text-[#2B5CE6] dark:text-[#5b82ff]'
-                      : 'text-gray-600 dark:text-gray-400'
-                  )}
-                >
-                  Blog
-                </Link>
-              </motion.div> */}
             </div>
 
             {/* CTA Footer */}
-            <motion.div
+            <m.div
               initial={{ y: 20, opacity: 0 }}
               animate={{ y: 0, opacity: 1 }}
               transition={{ delay: 0.35, duration: 0.35 }}
@@ -125,8 +101,8 @@ export default function MobileMenu({
               <p className="text-center text-[10px] font-black uppercase tracking-widest text-gray-400 dark:text-gray-600 mt-4">
                 Open to Work ✓
               </p>
-            </motion.div>
-          </motion.div>
+            </m.div>
+          </m.div>
         </>
       )}
     </AnimatePresence>

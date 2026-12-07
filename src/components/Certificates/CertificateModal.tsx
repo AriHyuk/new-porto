@@ -1,6 +1,6 @@
 'use client';
 
-import { motion, AnimatePresence } from 'framer-motion';
+import { m, AnimatePresence } from 'framer-motion';
 import Image from 'next/image';
 import { Certificate } from '@/types/certificate';
 import { FaTimes, FaExternalLinkAlt } from 'react-icons/fa';
@@ -14,14 +14,14 @@ export default function CertificateModal({ certificate, onClose }: CertificateMo
   return (
     <AnimatePresence>
       {certificate && (
-        <motion.div
+        <m.div
           className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           onClick={onClose}
         >
-          <motion.div
+          <m.div
             className="bg-white dark:bg-[#0F1117] border-4 border-black dark:border-white shadow-[16px_16px_0px_rgba(0,0,0,1)] dark:shadow-[16px_16px_0px_rgba(255,255,255,1)] max-w-3xl w-full max-h-[90vh] flex flex-col relative"
             initial={{ scale: 0.95, opacity: 0, y: 20 }}
             animate={{ scale: 1, opacity: 1, y: 0 }}
@@ -74,8 +74,8 @@ export default function CertificateModal({ certificate, onClose }: CertificateMo
                 </a>
               </div>
             )}
-          </motion.div>
-        </motion.div>
+          </m.div>
+        </m.div>
       )}
     </AnimatePresence>
   );

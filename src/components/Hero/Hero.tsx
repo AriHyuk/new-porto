@@ -1,6 +1,6 @@
 'use client';
 
-import { motion } from 'framer-motion';
+import { m } from 'framer-motion';
 import Image from 'next/image';
 import AnimatedText from './AnimatedText';
 import BackgroundShapes from './BackgroundShapes';
@@ -56,10 +56,7 @@ export default function Hero() {
 
           {/* CTA */}
           <div className="flex flex-wrap gap-3 sm:gap-4 pt-1">
-            <motion.div
-              whileHover={{ y: -3, x: -2 }}
-              className="relative"
-            >
+            <div className="relative hover:-translate-y-0.5 hover:-translate-x-0.5 transition-transform duration-150">
               <a
                 href="#portfolio"
                 onClick={(e) => {
@@ -75,12 +72,10 @@ export default function Hero() {
                   </svg>
                 </span>
               </a>
-            </motion.div>
+            </div>
 
             {/* Secondary CTA */}
-            <motion.div
-              whileHover={{ y: -3, x: -2 }}
-            >
+            <div className="hover:-translate-y-0.5 hover:-translate-x-0.5 transition-transform duration-150">
               <a
                 href="#contact"
                 onClick={(e) => {
@@ -91,7 +86,7 @@ export default function Hero() {
               >
                 Let&apos;s Talk
               </a>
-            </motion.div>
+            </div>
           </div>
         </div>
 
@@ -132,7 +127,7 @@ export default function Hero() {
           </div>
 
           {/* Bold label bottom-left of right panel */}
-          <motion.div
+          <m.div
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 1.4, duration: 0.6 }}
@@ -141,10 +136,10 @@ export default function Hero() {
             <div className="bg-[#CCFF00] border-2 border-black px-3 py-1.5 md:px-4 md:py-2 shadow-[4px_4px_0px_rgba(0,0,0,1)] rotate-[-2deg]">
               <p className="text-black text-[10px] md:text-xs font-black uppercase tracking-widest">OPEN TO WORK ✓</p>
             </div>
-          </motion.div>
+          </m.div>
 
           {/* Big decorative text watermark */}
-          <motion.div
+          <m.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ delay: 1.6, duration: 1 }}
@@ -152,7 +147,7 @@ export default function Hero() {
             aria-hidden="true"
           >
             DEV
-          </motion.div>
+          </m.div>
         </div>
       </div>
 
@@ -163,7 +158,7 @@ export default function Hero() {
 
 function ProfileImage() {
   return (
-    <motion.div
+    <m.div
       initial={false}
       animate={{ rotate: 2 }}
       whileHover={{ rotate: 0, scale: 1.02 }}
@@ -190,6 +185,6 @@ function ProfileImage() {
           Ari Awaludin · Serang 🇮🇩
         </p>
       </div>
-    </motion.div>
+    </m.div>
   );
 }

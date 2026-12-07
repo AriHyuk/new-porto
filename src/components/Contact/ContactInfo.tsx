@@ -1,6 +1,6 @@
 'use client';
 
-import { motion } from 'framer-motion';
+import { m } from 'framer-motion';
 import { FaEnvelope, FaGithub, FaLinkedin, FaMapMarkerAlt } from 'react-icons/fa';
 import { useState, useEffect } from 'react';
 
@@ -51,7 +51,7 @@ const TimeDisplay = () => {
             setTime(timeString);
         };
         updateTime();
-        const interval = setInterval(updateTime, 1000); 
+        const interval = setInterval(updateTime, 30000); 
         return () => clearInterval(interval);
     }, []);
 
@@ -71,7 +71,7 @@ interface InfoCardProps {
 
 const InfoCard = ({ item, index }: InfoCardProps) => {
     return (
-        <motion.div
+        <m.div
             className="group relative flex items-center gap-4 p-4 bg-white dark:bg-[#1a1c23] border-4 border-black dark:border-white hover:-translate-y-1 hover:-translate-x-1 hover:shadow-[8px_8px_0px_rgba(0,0,0,1)] dark:hover:shadow-[8px_8px_0px_rgba(255,255,255,1)] transition-all duration-300"
             initial={{ opacity: 0, x: -30 }}
             whileInView={{ opacity: 1, x: 0 }}
@@ -103,7 +103,7 @@ const InfoCard = ({ item, index }: InfoCardProps) => {
             <div className="absolute right-6 opacity-[0.05] dark:opacity-10 transition-opacity duration-700 transform scale-150 rotate-[-20deg] pointer-events-none">
                 {item.icon}
             </div>
-        </motion.div>
+        </m.div>
     );
 };
 

@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import { motion, useSpring, useMotionValue } from 'framer-motion';
+import { m, useSpring, useMotionValue } from 'framer-motion';
 
 export default function CustomCursor() {
   const [enabled, setEnabled] = useState(false);
@@ -85,7 +85,7 @@ export default function CustomCursor() {
   return (
     <div className="fixed inset-0 pointer-events-none z-[9999] hidden lg:block">
       {/* Primary Reticle Center */}
-      <motion.div
+      <m.div
         className="w-2.5 h-2.5 bg-[#FF4D00] border border-black dark:border-white fixed top-0 left-0 will-change-transform"
         animate={{
           scale: isHovering ? 1.4 : 1,
@@ -102,7 +102,7 @@ export default function CustomCursor() {
       />
 
       {/* Outer Brutalist Frame — compositor-only scale + rotate */}
-      <motion.div
+      <m.div
         className="fixed top-0 left-0 w-7 h-7 border-2 border-black dark:border-white will-change-transform"
         animate={{
           scale: isHovering ? 1.7 : 1,

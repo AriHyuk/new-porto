@@ -1,6 +1,6 @@
 'use client';
 
-import { motion } from 'framer-motion';
+import { m } from 'framer-motion';
 import { clsx } from 'clsx';
 
 interface TechPillProps {
@@ -19,7 +19,7 @@ export default function TechPill({ icon, label, className, delay = 0, variant = 
   };
 
   return (
-    <motion.div
+    <m.div
       whileHover={{
         y: -4,
         x: -2,
@@ -50,6 +50,6 @@ export default function TechPill({ icon, label, className, delay = 0, variant = 
     >
       <span className="text-lg">{icon}</span>
       <span>{label}</span>
-    </motion.div>
+    </m.div>
   );
 }

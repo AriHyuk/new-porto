@@ -1,21 +1,8 @@
-'use client';
-
-import { motion } from 'framer-motion';
-
 export default function ScrollIndicator() {
   return (
-    <motion.div
-      className="absolute bottom-6 left-1/2 -translate-x-1/2 hidden md:flex flex-col items-center gap-2 z-20"
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      transition={{ delay: 2.5 }}
-    >
+    <div className="absolute bottom-6 left-1/2 -translate-x-1/2 hidden md:flex flex-col items-center gap-2 z-20">
       {/* Neo-brutalist scroll indicator */}
-      <motion.div
-        animate={{ y: [0, 8, 0] }}
-        transition={{ duration: 1.4, repeat: Infinity, ease: 'easeInOut' }}
-        className="flex flex-col items-center gap-1"
-      >
+      <div className="animate-bounce flex flex-col items-center gap-1">
         <span className="text-[9px] font-black uppercase tracking-[0.4em] text-gray-500 dark:text-gray-400">
           Scroll
         </span>
@@ -29,7 +16,7 @@ export default function ScrollIndicator() {
         >
           <path strokeLinecap="square" strokeLinejoin="miter" d="M19 9l-7 7-7-7" />
         </svg>
-      </motion.div>
-    </motion.div>
+      </div>
+    </div>
   );
 }

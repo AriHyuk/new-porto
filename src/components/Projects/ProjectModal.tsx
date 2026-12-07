@@ -1,6 +1,6 @@
 "use client";
 
-import { motion, AnimatePresence, type Variants } from "framer-motion";
+import { m, AnimatePresence, type Variants } from "framer-motion";
 import { FaGithub, FaExternalLinkAlt, FaTimes, FaRocket, FaLightbulb, FaTools, FaChevronLeft, FaChevronRight } from "react-icons/fa";
 import { HiLightningBolt } from "react-icons/hi";
 import Image from "next/image";
@@ -77,7 +77,7 @@ export default function ProjectModal({ project, isOpen, onClose }: ProjectModalP
       {isOpen && (
         <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 md:p-8">
           {/* Backdrop */}
-          <motion.div
+          <m.div
             className="absolute inset-0 bg-black/70 dark:bg-black/90 backdrop-blur-xl"
             variants={overlayVariants}
             initial="hidden"
@@ -87,8 +87,7 @@ export default function ProjectModal({ project, isOpen, onClose }: ProjectModalP
           />
 
           {/* Modal Container */}
-          <motion.div
-            layoutId={`project-card-${project.id}`}
+          <m.div
             className="relative w-full max-w-6xl bg-white dark:bg-[#1a1c23] shadow-[8px_8px_0px_rgba(0,0,0,1)] dark:shadow-[8px_8px_0px_rgba(255,255,255,0.2)] overflow-hidden flex flex-col md:flex-row max-h-[90vh] md:h-[80vh] border-4 border-black dark:border-white"
             variants={modalVariants}
             initial="hidden"
@@ -107,7 +106,7 @@ export default function ProjectModal({ project, isOpen, onClose }: ProjectModalP
             {/* ===== LEFT: Image Carousel ===== */}
             <div className="w-full md:w-[45%] h-[280px] md:h-full relative bg-[#CCFF00] border-b-4 md:border-b-0 md:border-r-4 border-black dark:border-white overflow-hidden group/carousel shrink-0">
                <AnimatePresence mode="wait">
-                 <motion.div
+                 <m.div
                    key={currentImageIndex}
                    initial={{ opacity: 0, scale: 1.05 }}
                    animate={{ opacity: 1, scale: 1 }}
@@ -123,7 +122,7 @@ export default function ProjectModal({ project, isOpen, onClose }: ProjectModalP
                       sizes="(max-width: 768px) 100vw, 45vw"
                       priority
                     />
-                 </motion.div>
+                 </m.div>
                </AnimatePresence>
                 
                 {/* Carousel Controls */}
@@ -159,7 +158,7 @@ export default function ProjectModal({ project, isOpen, onClose }: ProjectModalP
             <div className="w-full md:w-[55%] flex flex-col overflow-y-auto custom-scrollbar bg-white dark:bg-[#1a1c23]">
               
               {/* Header: Title + Category */}
-              <motion.div variants={contentVariants} className="px-8 pt-8 pb-6 md:px-12 md:pt-12 md:pb-8 border-b-4 border-black dark:border-white">
+              <m.div variants={contentVariants} className="px-8 pt-8 pb-6 md:px-12 md:pt-12 md:pb-8 border-b-4 border-black dark:border-white">
                 <div className="flex flex-wrap items-center gap-2 mb-4">
                   <span className="px-3 py-1 bg-black dark:bg-white text-white dark:text-black border-2 border-transparent text-[10px] font-black uppercase tracking-widest shadow-[2px_2px_0px_rgba(255,255,255,0.5)] dark:shadow-[2px_2px_0px_rgba(0,0,0,1)]">
                     {project.category || 'Showcase'}
@@ -173,13 +172,13 @@ export default function ProjectModal({ project, isOpen, onClose }: ProjectModalP
                     {project.summary}
                   </p>
                 )}
-              </motion.div>
+              </m.div>
 
               {/* Content Sections */}
               <div className="px-8 py-8 md:px-12 md:py-10 space-y-10">
                 
                 {/* Overview Section */}
-                <motion.section variants={contentVariants}>
+                <m.section variants={contentVariants}>
                   <div className="flex items-center gap-2.5 mb-4">
                     <FaRocket className="text-black dark:text-white text-sm" />
                     <h3 className="text-[12px] font-black uppercase tracking-[0.2em] text-black dark:text-white border-b-2 border-black dark:border-white inline-block">THE OVERVIEW</h3>
@@ -187,11 +186,11 @@ export default function ProjectModal({ project, isOpen, onClose }: ProjectModalP
                   <p className="text-gray-800 dark:text-gray-200 text-base leading-relaxed font-medium">
                     {project.description || project.summary}
                   </p>
-                </motion.section>
+                </m.section>
 
                 {/* Challenge */}
                 {project.challenge && (
-                  <motion.section variants={contentVariants}>
+                  <m.section variants={contentVariants}>
                     <div className="p-6 bg-[#FF4D00] border-2 border-black shadow-[4px_4px_0px_rgba(0,0,0,1)] relative overflow-hidden">
                        <div className="flex items-center gap-2.5 mb-3">
                           <FaLightbulb className="text-black text-sm" />
@@ -201,12 +200,12 @@ export default function ProjectModal({ project, isOpen, onClose }: ProjectModalP
                          &ldquo;{project.challenge}&rdquo;
                        </p>
                     </div>
-                  </motion.section>
+                  </m.section>
                 )}
 
                 {/* Contribution */}
                 {project.contribution && (
-                  <motion.section variants={contentVariants}>
+                  <m.section variants={contentVariants}>
                     <div className="flex items-center gap-2.5 mb-4">
                       <FaTools className="text-black dark:text-white text-sm" />
                       <h3 className="text-[12px] font-black uppercase tracking-[0.2em] text-black dark:text-white border-b-2 border-black dark:border-white inline-block">MY CONTRIBUTION</h3>
@@ -214,33 +213,33 @@ export default function ProjectModal({ project, isOpen, onClose }: ProjectModalP
                     <p className="text-gray-800 dark:text-gray-200 leading-relaxed text-sm font-medium">
                       {project.contribution}
                     </p>
-                  </motion.section>
+                  </m.section>
                 )}
 
                 {/* Key Features */}
                 {project.key_features && project.key_features.length > 0 && (
-                  <motion.section variants={contentVariants}>
+                  <m.section variants={contentVariants}>
                     <div className="flex items-center gap-2.5 mb-5">
                       <HiLightningBolt className="text-black dark:text-white text-sm" />
                       <h3 className="text-[12px] font-black uppercase tracking-[0.2em] text-black dark:text-white border-b-2 border-black dark:border-white inline-block">CORE FEATURES</h3>
                     </div>
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                       {project.key_features.map((feature, i) => (
-                        <motion.div 
+                        <m.div 
                           key={i} 
                           variants={contentVariants}
                           className="flex items-start gap-3 p-4 bg-white dark:bg-black border-2 border-black dark:border-white shadow-[2px_2px_0px_rgba(0,0,0,1)] dark:shadow-[2px_2px_0px_rgba(255,255,255,0.5)]"
                         >
                            <div className="w-2 h-2 bg-[#CCFF00] mt-1.5 shrink-0 border border-black" />
                            <span className="text-sm text-black dark:text-white font-bold">{feature}</span>
-                        </motion.div>
+                        </m.div>
                       ))}
                     </div>
-                  </motion.section>
+                  </m.section>
                 )}
 
                 {/* Tech Stack */}
-                <motion.section variants={contentVariants} className="pt-8 border-t-4 border-black dark:border-white">
+                <m.section variants={contentVariants} className="pt-8 border-t-4 border-black dark:border-white">
                    <h3 className="text-[12px] font-black uppercase tracking-[0.2em] text-black dark:text-white mb-6 text-center">ENGINEERED WITH</h3>
                    <div className="flex flex-wrap justify-center gap-3">
                       {project.tech_stack?.map((tech, i) => (
@@ -249,7 +248,7 @@ export default function ProjectModal({ project, isOpen, onClose }: ProjectModalP
                         </span>
                       ))}
                    </div>
-                </motion.section>
+                </m.section>
 
                 {/* Action Buttons */}
                 <div className="space-y-3 pt-4">
@@ -289,7 +288,7 @@ export default function ProjectModal({ project, isOpen, onClose }: ProjectModalP
 
               </div>
             </div>
-          </motion.div>
+          </m.div>
         </div>
       )}
     </AnimatePresence>

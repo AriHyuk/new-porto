@@ -2,7 +2,7 @@
 
 import { FaGithub, FaExternalLinkAlt, FaShareAlt } from 'react-icons/fa';
 import { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { m, AnimatePresence } from 'framer-motion';
 
 interface ProjectLinksProps {
   repoUrl: string | null;
@@ -60,14 +60,14 @@ export default function ProjectLinks({ repoUrl, demoUrl, projectTitle }: Project
 
         <AnimatePresence>
           {showShareTooltip && (
-            <motion.div
+            <m.div
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0 }}
               className="absolute bottom-full left-1/2 -translate-x-1/2 mb-4 px-4 py-2 bg-black dark:bg-white text-white dark:text-black font-black uppercase tracking-widest text-[10px] border-2 border-transparent shadow-[2px_2px_0px_rgba(255,255,255,0.5)] dark:shadow-[2px_2px_0px_rgba(0,0,0,1)] whitespace-nowrap"
             >
               Link Copied!
-            </motion.div>
+            </m.div>
           )}
         </AnimatePresence>
       </div>

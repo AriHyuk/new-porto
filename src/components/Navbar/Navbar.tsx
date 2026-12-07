@@ -1,7 +1,6 @@
 'use client';
 
 import { useState, useEffect } from 'react';
-import { motion } from 'framer-motion';
 import { clsx } from 'clsx';
 import ThemeToggle from './ThemeToggle';
 import NavLink from './NavLink';
@@ -19,11 +18,9 @@ export default function Navbar() {
 
   const [menuOpen, setMenuOpen] = useState(false);
   const [activeLink, setActiveLink] = useState('hero');
-  const [mounted, setMounted] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
-    setMounted(true);
     const handleScroll = () => {
       const isScrolled = window.scrollY > 20;
       setScrolled((prev) => (prev !== isScrolled ? isScrolled : prev));
@@ -123,28 +120,26 @@ export default function Navbar() {
             <ThemeToggle />
 
             {/* CTA button — hard shadow brutalist */}
-            <motion.a
+            <a
               href="#contact"
               onClick={(e) => {
                 e.preventDefault();
                 handleLinkClick('contact');
               }}
-              whileHover={{ y: -2, x: -1 }}
-              className="px-5 py-2 bg-black dark:bg-white text-white dark:text-black text-xs font-black uppercase tracking-widest border-2 border-black dark:border-white shadow-[3px_3px_0px_#2B5CE6] hover:shadow-[5px_5px_0px_#2B5CE6] transition-shadow duration-150 cursor-pointer"
+              className="px-5 py-2 bg-black dark:bg-white text-white dark:text-black text-xs font-black uppercase tracking-widest border-2 border-black dark:border-white shadow-[3px_3px_0px_#2B5CE6] hover:shadow-[5px_5px_0px_#2B5CE6] hover:-translate-y-0.5 hover:-translate-x-px transition-all duration-150 cursor-pointer"
             >
-              Let's Collaborate
-            </motion.a>
+              Let&apos;s Collaborate
+            </a>
           </div>
 
           {/* Mobile: theme + hamburger */}
           <div className="flex md:hidden items-center gap-3">
             <ThemeToggle />
 
-            <motion.button
-              whileTap={{ scale: 0.9 }}
+            <button
               onClick={() => setMenuOpen(!menuOpen)}
               aria-label="Toggle Menu"
-              className="w-8 h-8 flex flex-col items-center justify-center gap-[5px] border-2 border-black dark:border-white bg-transparent hover:bg-black dark:hover:bg-white group transition-colors duration-150 shadow-[2px_2px_0px_rgba(43,92,230,0.8)]"
+              className="w-8 h-8 flex flex-col items-center justify-center gap-[5px] border-2 border-black dark:border-white bg-transparent hover:bg-black dark:hover:bg-white active:scale-90 group transition-all duration-150 shadow-[2px_2px_0px_rgba(43,92,230,0.8)]"
             >
               <span
                 className={clsx(
@@ -164,7 +159,7 @@ export default function Navbar() {
                   menuOpen && '-rotate-45 -translate-y-[7px]'
                 )}
               />
-            </motion.button>
+            </button>
           </div>
         </nav>
       </div>

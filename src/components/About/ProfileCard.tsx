@@ -1,6 +1,6 @@
 'use client';
 
-import { motion, useMotionValue, useSpring, useTransform } from 'framer-motion';
+import { m, useMotionValue, useSpring, useTransform } from 'framer-motion';
 import Image from 'next/image';
 import { socialLinks, contactInfo } from '@/constants/about';
 import { FaDownload } from 'react-icons/fa';
@@ -38,7 +38,7 @@ export default function ProfileCard() {
   const imgY = useTransform(y, [-100, 100], [10, -10]);
 
   return (
-    <motion.div
+    <m.div
       ref={cardRef}
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
@@ -50,7 +50,7 @@ export default function ProfileCard() {
         
         {/* Profile Image with Parallax */}
         <div className="relative w-32 h-32 md:w-36 md:h-36 mx-auto mb-6 md:mb-8">
-          <motion.div
+          <m.div
             className="w-full h-full border-4 border-black dark:border-white shadow-[4px_4px_0px_rgba(0,0,0,1)] dark:shadow-[4px_4px_0px_rgba(255,255,255,0.5)] relative z-10 bg-white dark:bg-black overflow-hidden"
             style={{ x: imgX, y: imgY }}
           >
@@ -65,7 +65,7 @@ export default function ProfileCard() {
                 target.src = 'https://ui-avatars.com/api/?name=Ari+Awaludin&background=000&color=fff';
               }}
             />
-          </motion.div>
+          </m.div>
         </div>
 
         <div className="text-center relative z-10">
@@ -84,7 +84,7 @@ export default function ProfileCard() {
           {/* Social Links - Brutalist Style */}
           <div className="flex justify-center flex-wrap gap-2 md:gap-3 mb-6 md:mb-8">
             {socialLinks.map((link, index) => (
-              <motion.a
+              <m.a
                 key={index}
                 href={link.url}
                 target="_blank"
@@ -94,7 +94,7 @@ export default function ProfileCard() {
                 title={link.label}
               >
                 <link.icon className="text-base md:text-lg" />
-              </motion.a>
+              </m.a>
             ))}
           </div>
 
@@ -140,7 +140,7 @@ export default function ProfileCard() {
           </div>
 
           {/* Download Button - Brutalist */}
-          <motion.button
+          <m.button
             className="w-full mt-6 md:mt-8 py-4 md:py-5 px-6 bg-[#FF4D00] text-black font-black uppercase border-2 border-black dark:border-white shadow-[4px_4px_0px_rgba(0,0,0,1)] dark:shadow-[4px_4px_0px_rgba(255,255,255,0.5)] hover:shadow-[6px_6px_0px_rgba(0,0,0,1)] dark:hover:shadow-[6px_6px_0px_rgba(255,255,255,0.5)] hover:-translate-y-1 hover:-translate-x-1 transition-all group/btn"
             whileTap={{ scale: 0.98 }}
             onClick={() => window.open('files/cv_ari_awaludin.pdf', '_blank')}
@@ -148,9 +148,9 @@ export default function ProfileCard() {
             <div className="flex items-center justify-center gap-2 md:gap-3 text-xs md:text-sm tracking-widest">
               Access CV <FaDownload className="group-hover/btn:translate-y-1 transition-transform" />
             </div>
-          </motion.button>
+          </m.button>
         </div>
       </div>
-    </motion.div>
+    </m.div>
   );
 }

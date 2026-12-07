@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { motion } from 'framer-motion';
+import { m } from 'framer-motion';
 import dynamic from 'next/dynamic';
 import { Certificate } from '@/types/certificate';
 import { entryVariants } from '@/utils/animation';
@@ -31,7 +31,7 @@ export default function CertificateSection({ certificates }: CertificateSectionP
     <section id="certificates" className="py-20 md:py-32 relative overflow-hidden bg-white dark:bg-[#1a1c23] border-b-4 border-black dark:border-white transition-colors duration-150">
 
       <div className="container mx-auto px-4 relative z-10">
-        <motion.div
+        <m.div
           className="text-center mb-16 md:mb-24"
           variants={entryVariants}
           initial="hidden"
@@ -46,7 +46,7 @@ export default function CertificateSection({ certificates }: CertificateSectionP
             Investasi terbaik adalah pada diri sendiri. Berikut adalah validasi hasil belajar 
             saya dari berbagai institusi teknologi ternama.
           </div>
-        </motion.div>
+        </m.div>
 
         <div className="space-y-8">
           <CertificateSlider 

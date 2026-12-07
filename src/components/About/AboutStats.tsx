@@ -1,6 +1,6 @@
 'use client';
 
-import { motion } from 'framer-motion';
+import { m } from 'framer-motion';
 import { containerVariants, itemVariants } from '@/utils/animation';
 import { useCountUp } from '@/utils/useCountUp';
 
@@ -42,7 +42,7 @@ function StatCard({ stat }: StatCardProps) {
   });
 
   return (
-    <motion.div
+    <m.div
       ref={ref}
       variants={itemVariants}
       className="bg-[#F5F0E8] dark:bg-[#1a1c23] p-4 md:p-6 border-2 border-black dark:border-white flex flex-col items-center justify-center text-center group hover:bg-[#CCFF00] dark:hover:bg-[#2B5CE6] transition-all duration-150 shadow-[4px_4px_0px_rgba(0,0,0,1)] dark:shadow-[4px_4px_0px_rgba(255,255,255,0.2)] hover:translate-y-[-2px] hover:translate-x-[-2px] hover:shadow-[6px_6px_0px_rgba(0,0,0,1)] dark:hover:shadow-[6px_6px_0px_rgba(255,255,255,0.3)]"
@@ -56,7 +56,7 @@ function StatCard({ stat }: StatCardProps) {
       <p className="text-[7px] md:text-[8px] font-black uppercase tracking-[0.4em] text-gray-600 dark:text-gray-400 group-hover:text-black dark:group-hover:text-white transition-colors">
         {stat.label}
       </p>
-    </motion.div>
+    </m.div>
   );
 }
 
@@ -64,7 +64,7 @@ export default function AboutStats({ stats: propStats }: AboutStatsProps) {
   const stats = propStats?.length ? propStats : FALLBACK_STATS;
 
   return (
-    <motion.div
+    <m.div
       variants={containerVariants}
       initial="hidden"
       whileInView="visible"
@@ -74,7 +74,7 @@ export default function AboutStats({ stats: propStats }: AboutStatsProps) {
       {stats.map((stat) => (
         <StatCard key={stat.label} stat={stat} />
       ))}
-    </motion.div>
+    </m.div>
   );
 }
 

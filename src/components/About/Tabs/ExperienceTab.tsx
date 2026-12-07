@@ -1,6 +1,6 @@
 'use client';
 
-import { motion, useScroll, useSpring, AnimatePresence } from 'framer-motion';
+import { m, useScroll, useSpring, AnimatePresence } from 'framer-motion';
 import { containerVariants } from '@/utils/animation';
 import { useRef, useState, useMemo } from 'react';
 import { Experience } from '@/constants/about';
@@ -51,7 +51,7 @@ export default function ExperienceTab({ experiences }: ExperienceTabProps) {
       {/* Filters */}
       <div className="flex flex-wrap justify-center gap-2 md:gap-3">
         {filters.map((filter) => (
-          <motion.button
+          <m.button
             key={filter}
             onClick={() => setActiveFilter(filter)}
             whileTap={{ scale: 0.95 }}
@@ -62,7 +62,7 @@ export default function ExperienceTab({ experiences }: ExperienceTabProps) {
             }`}
           >
             {filter}
-          </motion.button>
+          </m.button>
         ))}
       </div>
 
@@ -71,7 +71,7 @@ export default function ExperienceTab({ experiences }: ExperienceTabProps) {
         <div className="absolute inset-y-0 left-[1.625rem] sm:left-[1.625rem] md:left-1/2 md:-translate-x-px w-1 bg-black dark:bg-white z-0" />
         
         {/* Animated Progress Line */}
-        <motion.div 
+        <m.div 
           className="absolute inset-y-0 left-[1.625rem] sm:left-[1.625rem] md:left-1/2 md:-translate-x-px w-1 z-10 origin-top will-change-transform"
           style={{ 
             scaleY: pathValue,
@@ -79,22 +79,21 @@ export default function ExperienceTab({ experiences }: ExperienceTabProps) {
           }}
         />
 
-        <motion.div
+        <m.div
           className="space-y-10 md:space-y-14 relative z-10"
           variants={containerVariants}
           initial="hidden"
           animate="visible"
         >
-          <AnimatePresence mode="popLayout">
+          <AnimatePresence mode="wait">
             {filteredExperiences.map((item, index) => {
               const displayRole = item.role || (item as any).position || "Software Engineer";
               const displayColor = item.brandColor || "#2B5CE6";
               const isEven = index % 2 === 0;
               
               return (
-                <motion.div
+                <m.div
                   key={`${item.company}-${index}`}
-                  layout
                   initial={{ opacity: 0, y: 24 }}
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, scale: 0.95 }}
@@ -105,18 +104,18 @@ export default function ExperienceTab({ experiences }: ExperienceTabProps) {
                 >
                   {/* Timeline Dot — aligned to top of card */}
                   <div className="absolute left-0 top-6 md:left-1/2 md:-translate-x-1/2 z-30 flex items-center justify-center">
-                    <motion.div 
+                    <m.div 
                       className="w-8 h-8 border-4 bg-white dark:bg-black flex items-center justify-center transition-colors duration-150 relative border-black dark:border-white shadow-[2px_2px_0px_rgba(0,0,0,1)] dark:shadow-[2px_2px_0px_rgba(255,255,255,0.5)]"
                       style={{ 
                         borderColor: hoveredColor === displayColor ? displayColor : '',
                       }}
                     >
-                      <motion.div 
+                      <m.div 
                         className="w-3 h-3 z-10 transition-all duration-150 bg-black dark:bg-white"
                         style={{ backgroundColor: hoveredColor === displayColor ? displayColor : '' }}
                         animate={hoveredColor === displayColor ? { scale: 1.2 } : { scale: 1 }}
                       />
-                    </motion.div>
+                    </m.div>
                   </div>
 
                   {/* Content Card */}
@@ -129,7 +128,7 @@ export default function ExperienceTab({ experiences }: ExperienceTabProps) {
                       : 'md:ml-auto md:pl-0'
                     }
                   `}>
-                    <motion.div 
+                    <m.div 
                       className="bg-white dark:bg-[#1a1c23] border-2 border-black dark:border-white transition-all duration-150 overflow-hidden group/card shadow-[4px_4px_0px_rgba(0,0,0,1)] dark:shadow-[4px_4px_0px_rgba(255,255,255,0.2)] hover:translate-y-[-2px] hover:translate-x-[-2px] hover:shadow-[6px_6px_0px_rgba(0,0,0,1)] dark:hover:shadow-[6px_6px_0px_rgba(255,255,255,0.3)] relative"
                     >
                       {/* Suble localized glow on hover */}
@@ -168,13 +167,13 @@ export default function ExperienceTab({ experiences }: ExperienceTabProps) {
                           {item.description}
                         </p>
                       </div>
-                    </motion.div>
+                    </m.div>
                   </div>
-                </motion.div>
+                </m.div>
               );
             })}
           </AnimatePresence>
-        </motion.div>
+        </m.div>
       </div>
     </div>
   );

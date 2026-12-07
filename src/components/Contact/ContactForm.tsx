@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import { useForm, SubmitHandler } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { motion, AnimatePresence } from 'framer-motion';
+import { m, AnimatePresence } from 'framer-motion';
 import { sendContactMessage } from '@/lib/contact';
 import { CollaborationSchema, type CollaborationFormData } from '@/lib/validations/contact';
 import { toast, Toaster } from 'react-hot-toast';
@@ -71,20 +71,20 @@ export default function ContactForm() {
     return (
       <>
         <Toaster position="bottom-right" />
-        <motion.div 
+        <m.div 
           initial={{ opacity: 0, scale: 0.9 }}
           animate={{ opacity: 1, scale: 1 }}
           exit={{ opacity: 0, scale: 0.9 }}
           className="flex flex-col items-center justify-center py-12 px-4 text-center h-full min-h-[400px] border-4 border-black dark:border-white bg-[#CCFF00] dark:bg-[#0F1117] shadow-[12px_12px_0px_rgba(0,0,0,1)]"
         >
-          <motion.div 
+          <m.div 
             initial={{ scale: 0 }}
             animate={{ scale: 1 }}
             transition={{ type: "spring", stiffness: 200, damping: 10 }}
             className="w-24 h-24 bg-white dark:bg-[#2B5CE6] border-4 border-black dark:border-white flex items-center justify-center shadow-[8px_8px_0px_rgba(0,0,0,1)] dark:shadow-[8px_8px_0px_rgba(255,255,255,1)] mb-8"
           >
             <FaCheckCircle className="text-black dark:text-white text-5xl" />
-          </motion.div>
+          </m.div>
           <h3 className="text-4xl font-black text-black dark:text-white mb-4 tracking-tight uppercase">Message Sent!</h3>
           <p className="text-black dark:text-gray-300 max-w-md text-lg mb-8 leading-relaxed font-bold border-l-4 border-black dark:border-white pl-4">
             Thank you for reaching out. I'll review your project details and get back to you within 24 hours.
@@ -95,7 +95,7 @@ export default function ContactForm() {
           >
             Send Another Message
           </button>
-        </motion.div>
+        </m.div>
       </>
     );
   }
@@ -129,14 +129,14 @@ export default function ContactForm() {
           />
           <AnimatePresence>
             {errors.name && (
-              <motion.p 
+              <m.p 
                 initial={{ opacity: 0, y: -10 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -10 }}
                 className="text-white bg-red-500 border-2 border-black inline-flex px-2 py-1 text-[10px] font-black uppercase tracking-wider mt-2 shadow-[2px_2px_0px_rgba(0,0,0,1)] items-center gap-1"
               >
                 <FaExclamationCircle /> {errors.name.message}
-              </motion.p>
+              </m.p>
             )}
           </AnimatePresence>
         </div>
@@ -155,14 +155,14 @@ export default function ContactForm() {
           />
           <AnimatePresence>
             {errors.email && (
-              <motion.p 
+              <m.p 
                 initial={{ opacity: 0, y: -10 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -10 }}
                 className="text-white bg-red-500 border-2 border-black inline-flex px-2 py-1 text-[10px] font-black uppercase tracking-wider mt-2 shadow-[2px_2px_0px_rgba(0,0,0,1)] items-center gap-1"
               >
                 <FaExclamationCircle /> {errors.email.message}
-              </motion.p>
+              </m.p>
             )}
           </AnimatePresence>
         </div>
@@ -193,14 +193,14 @@ export default function ContactForm() {
           </div>
           <AnimatePresence>
             {errors.category && (
-              <motion.p 
+              <m.p 
                 initial={{ opacity: 0, y: -10 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -10 }}
                 className="text-white bg-red-500 border-2 border-black inline-flex px-2 py-1 text-[10px] font-black uppercase tracking-wider mt-2 shadow-[2px_2px_0px_rgba(0,0,0,1)] items-center gap-1"
               >
                 <FaExclamationCircle /> {errors.category.message}
-              </motion.p>
+              </m.p>
             )}
           </AnimatePresence>
         </div>
@@ -219,14 +219,14 @@ export default function ContactForm() {
           />
            <AnimatePresence>
             {errors.budget && (
-              <motion.p 
+              <m.p 
                 initial={{ opacity: 0, y: -10 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -10 }}
                 className="text-white bg-red-500 border-2 border-black inline-flex px-2 py-1 text-[10px] font-black uppercase tracking-wider mt-2 shadow-[2px_2px_0px_rgba(0,0,0,1)] items-center gap-1"
               >
                 <FaExclamationCircle /> {errors.budget.message}
-              </motion.p>
+              </m.p>
             )}
           </AnimatePresence>
         </div>
@@ -246,19 +246,19 @@ export default function ContactForm() {
         />
         <AnimatePresence>
           {errors.message && (
-            <motion.p 
+            <m.p 
               initial={{ opacity: 0, y: -10 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -10 }}
               className="text-white bg-red-500 border-2 border-black inline-flex px-2 py-1 text-[10px] font-black uppercase tracking-wider mt-2 shadow-[2px_2px_0px_rgba(0,0,0,1)] items-center gap-1"
             >
               <FaExclamationCircle /> {errors.message.message}
-            </motion.p>
+            </m.p>
           )}
         </AnimatePresence>
       </div>
 
-      <motion.button
+      <m.button
         type="submit"
         disabled={isSubmitting}
         whileHover={{ y: -4, x: -4 }}
@@ -275,7 +275,7 @@ export default function ContactForm() {
             <span>Initiate Collaboration</span>
           </>
         )}
-      </motion.button>
+      </m.button>
       </form>
     </>
   );

@@ -2,7 +2,6 @@
 
 import Link from 'next/link';
 import { clsx } from 'clsx';
-import { motion } from 'framer-motion';
 
 interface NavLinkProps {
   to: string;
@@ -22,11 +21,7 @@ export default function NavLink({ to, label, isActive, isHome, onClick, onSetAct
   );
 
   const activeIndicator = isActive ? (
-    <motion.span
-      layoutId="nav-active-bar"
-      className="absolute -bottom-[3px] left-0 w-full h-[3px] bg-[#2B5CE6]"
-      transition={{ type: 'spring', stiffness: 400, damping: 30 }}
-    />
+    <span className="absolute -bottom-[3px] left-0 w-full h-[3px] bg-[#2B5CE6] transition-opacity duration-150" />
   ) : null;
 
   if (!isHome) {

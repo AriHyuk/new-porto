@@ -1,7 +1,7 @@
 "use client";
 
 import {
-  motion,
+  m,
   AnimatePresence,
 } from "framer-motion";
 import SkillIcon, { getSkillColor } from "@/components/UI/SkillIcon";
@@ -15,8 +15,7 @@ interface SkillsTabProps {
 
 function SkillCard({ skill }: { skill: Skill }) {
   return (
-    <motion.div
-      layout
+    <m.div
       initial={{ opacity: 0, scale: 0.85 }}
       animate={{ opacity: 1, scale: 1 }}
       exit={{ opacity: 0, scale: 0.85 }}
@@ -48,7 +47,7 @@ function SkillCard({ skill }: { skill: Skill }) {
           </span>
         </div>
       </div>
-    </motion.div>
+    </m.div>
   );
 }
 
@@ -86,7 +85,7 @@ export default function SkillsTab({ skills }: SkillsTabProps) {
       {/* Category Filter Chips */}
       <div className="flex flex-wrap justify-center gap-2 md:gap-3">
         {categories.map((cat) => (
-          <motion.button
+          <m.button
             key={cat}
             onClick={() => setActiveCategory(cat)}
             whileTap={{ scale: 0.95 }}
@@ -102,13 +101,13 @@ export default function SkillsTab({ skills }: SkillsTabProps) {
             >
               {categoryCounts[cat] ?? 0}
             </span>
-          </motion.button>
+          </m.button>
         ))}
       </div>
 
       {/* Unified skill grid */}
       <AnimatePresence mode="wait">
-        <motion.div
+        <m.div
           key={activeCategory}
           initial="hidden"
           animate="visible"
@@ -122,7 +121,7 @@ export default function SkillsTab({ skills }: SkillsTabProps) {
               <SkillCard key={skill.name} skill={enrichedSkill as any} />
             );
           })}
-        </motion.div>
+        </m.div>
       </AnimatePresence>
     </div>
   );

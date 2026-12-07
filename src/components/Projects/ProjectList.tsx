@@ -1,6 +1,6 @@
 'use client';
 
-import { motion, AnimatePresence } from 'framer-motion';
+import { m, AnimatePresence } from 'framer-motion';
 import { useState } from 'react';
 import dynamic from 'next/dynamic';
 import ProjectCard from './ProjectCard';
@@ -86,7 +86,7 @@ export default function ProjectList({ projects }: ProjectListProps) {
       {/* Projects Grid */}
       <AnimatePresence mode="wait">
         {paginatedProjects.length > 0 ? (
-          <motion.div
+          <m.div
             className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10"
             initial="hidden"
             animate="visible"
@@ -101,14 +101,13 @@ export default function ProjectList({ projects }: ProjectListProps) {
                 <ProjectCard
                   project={project}
                   onClick={() => setSelectedProject(project)}
-                  layoutId={`project-card-${project.id}`}
                 />
               </div>
             ))}
-          </motion.div>
+          </m.div>
         ) : (
           /* Empty State */
-           <motion.div
+           <m.div
             className="flex flex-col items-center justify-center min-h-[400px] text-center border-2 border-black dark:border-white border-dashed bg-white/50 dark:bg-black/50 p-10"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
@@ -121,7 +120,7 @@ export default function ProjectList({ projects }: ProjectListProps) {
              >
                Reset Parameters
              </button>
-           </motion.div>
+           </m.div>
         )}
       </AnimatePresence>
       

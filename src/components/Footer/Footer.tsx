@@ -1,8 +1,7 @@
 'use client';
 
-import { motion } from 'framer-motion';
 import { FaGithub, FaLinkedin, FaTwitter, FaInstagram } from 'react-icons/fa';
-import { HiEnvelope, HiPhone, HiMapPin, HiArrowUp } from 'react-icons/hi2';
+import { HiEnvelope, HiMapPin, HiArrowUp } from 'react-icons/hi2';
 import { FiExternalLink } from 'react-icons/fi';
 
 const socialLinks = [
@@ -100,17 +99,16 @@ export default function Footer() {
             <h4 className="text-sm font-black uppercase tracking-[0.3em] text-black dark:text-white">Connect</h4>
             <div className="flex flex-wrap gap-4">
               {socialLinks.map((social, index) => (
-                <motion.a
+                <a
                   key={index}
                   href={social.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className={`w-12 h-12 bg-white dark:bg-black border-4 border-black dark:border-white flex items-center justify-center text-black dark:text-white transition-all duration-300 ${social.hoverColor} hover:text-white dark:hover:text-black hover:-translate-y-1 hover:-translate-x-1 shadow-[4px_4px_0px_rgba(0,0,0,1)] dark:shadow-[4px_4px_0px_rgba(255,255,255,1)] hover:shadow-[8px_8px_0px_rgba(0,0,0,1)] dark:hover:shadow-[8px_8px_0px_rgba(255,255,255,1)]`}
-                  whileTap={{ scale: 0.95 }}
+                  className={`w-12 h-12 bg-white dark:bg-black border-4 border-black dark:border-white flex items-center justify-center text-black dark:text-white transition-all duration-300 ${social.hoverColor} hover:text-white dark:hover:text-black hover:-translate-y-1 hover:-translate-x-1 active:scale-95 shadow-[4px_4px_0px_rgba(0,0,0,1)] dark:shadow-[4px_4px_0px_rgba(255,255,255,1)] hover:shadow-[8px_8px_0px_rgba(0,0,0,1)] dark:hover:shadow-[8px_8px_0px_rgba(255,255,255,1)]`}
                   aria-label={social.label}
                 >
                   <span className="text-xl">{social.icon}</span>
-                </motion.a>
+                </a>
               ))}
             </div>
             <p className="text-xs text-black dark:text-gray-400 font-bold flex items-center gap-1 uppercase tracking-widest mt-4">
@@ -125,14 +123,13 @@ export default function Footer() {
             © {new Date().getFullYear()} <span className="text-black dark:text-white font-black bg-[#CCFF00] dark:bg-black dark:text-[#CCFF00] px-2 py-1 border-2 border-black dark:border-transparent mx-1">ARI AWALUDIN</span>. Handcrafted with passion.
           </p>
 
-          <motion.button
+          <button
             onClick={scrollToTop}
-            className="group flex items-center gap-2 px-6 py-3 bg-[#2B5CE6] border-4 border-black dark:border-white text-white font-black text-xs uppercase tracking-widest transition-all hover:-translate-y-1 hover:-translate-x-1 shadow-[4px_4px_0px_rgba(0,0,0,1)] dark:shadow-[4px_4px_0px_rgba(255,255,255,1)] hover:shadow-[8px_8px_0px_rgba(0,0,0,1)] dark:hover:shadow-[8px_8px_0px_rgba(255,255,255,1)]"
-            whileTap={{ scale: 0.95 }}
+            className="group flex items-center gap-2 px-6 py-3 bg-[#2B5CE6] border-4 border-black dark:border-white text-white font-black text-xs uppercase tracking-widest transition-all hover:-translate-y-1 hover:-translate-x-1 active:scale-95 shadow-[4px_4px_0px_rgba(0,0,0,1)] dark:shadow-[4px_4px_0px_rgba(255,255,255,1)] hover:shadow-[8px_8px_0px_rgba(0,0,0,1)] dark:hover:shadow-[8px_8px_0px_rgba(255,255,255,1)]"
           >
             BACK TO TOP
             <HiArrowUp className="text-base group-hover:-translate-y-1 transition-transform" />
-          </motion.button>
+          </button>
         </div>
       </div>
     </footer>
