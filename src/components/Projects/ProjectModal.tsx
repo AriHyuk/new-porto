@@ -7,11 +7,13 @@ import Image from "next/image";
 import Link from "next/link";
 import type { Project } from "@/types";
 import { useEffect, useState } from "react";
+import { createPortal } from "react-dom";
 
 interface ProjectModalProps {
   project: Project | null;
   isOpen: boolean;
   onClose: () => void;
+  initialImageIndex?: number;
 }
 
 const overlayVariants = {
@@ -41,8 +43,13 @@ const contentVariants: Variants = {
   visible: { opacity: 1, y: 0, transition: { duration: 0.4, ease: [.4, 0, .2, 1] } },
 };
 
-export default function ProjectModal({ project, isOpen, onClose }: ProjectModalProps) {
-  const [currentImageIndex, setCurrentImageIndex] = useState(0);
+export default function ProjectModal({
+  project,
+  isOpen,
+  onClose,
+  initialImageIndex = 0,
+}: ProjectModalProps) {
+  const [currentImageIndex, setCurrentImageIndex] = useState(initialImageIndex);
   const images = project ? [project.image_url, ...(project.additional_images || [])].filter(Boolean) : [];
 
   useEffect(() => {
@@ -58,21 +65,23 @@ export default function ProjectModal({ project, isOpen, onClose }: ProjectModalP
   useEffect(() => {
     if (isOpen) {
       document.body.style.overflow = "hidden";
-      setCurrentImageIndex(0);
+      const safeIndex =
+        images.length > 0 ? Math.max(0, Math.min(images.length - 1, initialImageIndex)) : 0;
+      setCurrentImageIndex(safeIndex);
     } else {
       document.body.style.overflow = "unset";
     }
     return () => {
       document.body.style.overflow = "unset";
     };
-  }, [isOpen]);
+  }, [isOpen, initialImageIndex, images.length]);
 
-  if (!project) return null;
+  if (!project || typeof document === "undefined") return null;
 
   const nextImage = () => setCurrentImageIndex((prev) => (prev + 1) % images.length);
   const prevImage = () => setCurrentImageIndex((prev) => (prev - 1 + images.length) % images.length);
 
-  return (
+  return createPortal(
     <AnimatePresence>
       {isOpen && (
         <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 md:p-8">
@@ -88,7 +97,7 @@ export default function ProjectModal({ project, isOpen, onClose }: ProjectModalP
 
           {/* Modal Container */}
           <m.div
-            className="relative w-full max-w-6xl bg-white dark:bg-[#1a1c23] shadow-[8px_8px_0px_rgba(0,0,0,1)] dark:shadow-[8px_8px_0px_rgba(255,255,255,0.2)] overflow-hidden flex flex-col md:flex-row max-h-[90vh] md:h-[80vh] border-4 border-black dark:border-white"
+            className="relative w-full max-w-6xl bg-white dark:bg-[#1a1c23] shadow-[8px_8px_0px_rgba(0,0,0,1)] dark:shadow-[8px_8px_0px_rgba(255,255,255,0.2)] overflow-hidden flex flex-col md:flex-row max-h-[calc(100vh-2rem)] md:h-[min(86vh,760px)] border-4 border-black dark:border-white"
             variants={modalVariants}
             initial="hidden"
             animate="visible"
@@ -104,7 +113,7 @@ export default function ProjectModal({ project, isOpen, onClose }: ProjectModalP
             </button>
 
             {/* ===== LEFT: Image Carousel ===== */}
-            <div className="w-full md:w-[45%] h-[280px] md:h-full relative bg-[#CCFF00] border-b-4 md:border-b-0 md:border-r-4 border-black dark:border-white overflow-hidden group/carousel shrink-0">
+            <div className="w-full md:w-[45%] h-[280px] md:h-full relative bg-[#F5F0E8] dark:bg-[#0F1117] border-b-4 md:border-b-0 md:border-r-4 border-black dark:border-white overflow-hidden group/carousel shrink-0">
                <AnimatePresence mode="wait">
                  <m.div
                    key={currentImageIndex}
@@ -112,13 +121,13 @@ export default function ProjectModal({ project, isOpen, onClose }: ProjectModalP
                    animate={{ opacity: 1, scale: 1 }}
                    exit={{ opacity: 0, scale: 0.95 }}
                    transition={{ duration: 0.4, ease: [.4, 0, .2, 1] }}
-                   className="absolute inset-0"
+                   className="absolute inset-0 p-3"
                  >
                    <Image
                       src={images[currentImageIndex] || "https://placehold.co/800x600?text=Project"}
                       alt={project.title}
                       fill
-                      className="object-cover grayscale hover:grayscale-0 group-hover/carousel:grayscale-0 transition-all duration-500 ease-out cursor-pointer"
+                      className="object-contain grayscale hover:grayscale-0 group-hover/carousel:grayscale-0 transition-all duration-500 ease-out cursor-pointer"
                       sizes="(max-width: 768px) 100vw, 45vw"
                       priority
                     />
@@ -291,6 +300,7 @@ export default function ProjectModal({ project, isOpen, onClose }: ProjectModalP
           </m.div>
         </div>
       )}
-    </AnimatePresence>
+    </AnimatePresence>,
+    document.body
   );
 }

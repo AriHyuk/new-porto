@@ -1,5 +1,6 @@
 'use client';
 
+import { createPortal } from 'react-dom';
 import { m, AnimatePresence } from 'framer-motion';
 import Image from 'next/image';
 import { Certificate } from '@/types/certificate';
@@ -11,11 +12,13 @@ interface CertificateModalProps {
 }
 
 export default function CertificateModal({ certificate, onClose }: CertificateModalProps) {
-  return (
+  if (typeof document === 'undefined') return null;
+
+  return createPortal(
     <AnimatePresence>
       {certificate && (
         <m.div
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80"
+          className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/80"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
@@ -77,6 +80,7 @@ export default function CertificateModal({ certificate, onClose }: CertificateMo
           </m.div>
         </m.div>
       )}
-    </AnimatePresence>
+    </AnimatePresence>,
+    document.body
   );
 }
