@@ -16,15 +16,16 @@ export default function CertificateSlider({
   speed = 40,
   onCardClick,
 }: CertificateSliderProps) {
-  // Seamless loop with 2x duplication on GPU-composited CSS marquee
-  const duplicatedCertificates = [...certificates, ...certificates];
+  // Ensure each half-track spans wide viewports cleanly without gaps
+  const baseTrack = certificates.length < 4 ? [...certificates, ...certificates] : certificates;
+  const duplicatedCertificates = [...baseTrack, ...baseTrack];
 
   return (
-    <div className="overflow-hidden flex w-full py-8 my-4 group/marquee">
+    <div className="overflow-hidden flex w-full py-8 my-4">
       <div
         className={`flex w-max ${
           direction === 'left' ? 'animate-marquee-left' : 'animate-marquee-right'
-        } group-hover/marquee:[animation-play-state:paused] will-change-transform`}
+        } will-change-transform`}
         style={{ animationDuration: `${speed}s` }}
       >
         {duplicatedCertificates.map((cert, index) => (

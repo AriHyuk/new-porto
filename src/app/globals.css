@@ -32,16 +32,6 @@
     50% { transform: rotate(90deg); opacity: 0.8; }
   }
 
-  @keyframes marquee-left {
-    0% { transform: translate3d(0, 0, 0); }
-    100% { transform: translate3d(-50%, 0, 0); }
-  }
-
-  @keyframes marquee-right {
-    0% { transform: translate3d(-50%, 0, 0); }
-    100% { transform: translate3d(0, 0, 0); }
-  }
-
   --animate-shimmer: shimmer 3s infinite linear;
   --animate-gradient-x: gradient-x 15s ease infinite;
 }
@@ -126,6 +116,16 @@
   animation: float-spin 5s ease-in-out 1.2s infinite;
 }
 
+@keyframes marquee-left {
+  0% { transform: translate3d(0, 0, 0); }
+  100% { transform: translate3d(-50%, 0, 0); }
+}
+
+@keyframes marquee-right {
+  0% { transform: translate3d(-50%, 0, 0); }
+  100% { transform: translate3d(0, 0, 0); }
+}
+
 .animate-marquee-left {
   animation: marquee-left 40s linear infinite;
 }
@@ -138,8 +138,6 @@
   .hero-shape-float-1,
   .hero-shape-float-2,
   .hero-shape-float-3,
-  .animate-marquee-left,
-  .animate-marquee-right,
   .animate-shimmer,
   .animate-gradient-x {
     animation-play-state: paused !important;
