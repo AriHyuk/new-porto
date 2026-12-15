@@ -15,10 +15,10 @@ interface AboutStatsProps {
 }
 
 const FALLBACK_STATS: Stat[] = [
-  { label: 'Experience', value: '2', suffix: '+ Yrs' },
-  { label: 'Projects', value: '15', suffix: '+' },
-  { label: 'Tech Stack', value: '12', suffix: '+' },
-  { label: 'Code Commits', value: '500', suffix: '+' },
+  { label: 'University GPA', value: '3.53', suffix: '/4.00' },
+  { label: 'Diklat bundle reduction', value: '97', suffix: '%' },
+  { label: 'Diklat PHPUnit tests', value: '380', suffix: '+' },
+  { label: 'Diklat initial bundle', value: '108', suffix: 'KB' },
 ];
 
 // Detect if value is purely numeric; non-numeric values (e.g. "S.Kom") skip counter

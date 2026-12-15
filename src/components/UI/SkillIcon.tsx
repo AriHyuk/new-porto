@@ -1,6 +1,6 @@
 import React from 'react';
 import Image from 'next/image';
-import { FaCode } from 'react-icons/fa';
+import { FaCloud, FaCode } from 'react-icons/fa';
 import {
   SiReact,
   SiNextdotjs,
@@ -19,11 +19,23 @@ import {
   SiMysql,
   SiRedis,
   SiVite,
+  SiPhp, SiPython, SiFastapi, SiFirebase, SiGit, SiCypress, SiPostman, SiKotlin, SiNestjs,
 } from 'react-icons/si';
 import { VscBeaker, VscChecklist } from 'react-icons/vsc';
 import { TbTestPipe } from 'react-icons/tb';
 
 const icons: Record<string, React.ElementType> = {
+  php: SiPhp,
+  python: SiPython,
+  fastapi: SiFastapi,
+  firebase: SiFirebase,
+  git: SiGit,
+  cypress: SiCypress,
+  postman: SiPostman,
+  kotlin: SiKotlin,
+  nestjs: SiNestjs,
+  cloud: FaCloud,
+
   // Languages & Core
   react: SiReact,
   node: SiNodedotjs,

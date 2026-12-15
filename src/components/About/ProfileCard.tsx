@@ -76,7 +76,7 @@ export default function ProfileCard() {
           <div className="flex items-center justify-center gap-3 md:gap-4 mb-4 md:mb-6">
             <span className="w-2 h-2 bg-black dark:bg-white animate-pulse border border-black dark:border-white" />
             <p className="text-black dark:text-white font-black text-[9px] md:text-[10px] uppercase tracking-[0.4em]">
-              Software Engineer
+              Fullstack Software Engineer
             </p>
             <span className="w-2 h-2 bg-black dark:bg-white animate-pulse border border-black dark:border-white" />
           </div>
@@ -130,7 +130,7 @@ export default function ProfileCard() {
              <div className="grid grid-cols-2 gap-2 md:gap-3">
                 <div className="bg-white dark:bg-black p-3 border-2 border-black dark:border-white text-left shadow-[2px_2px_0px_rgba(0,0,0,1)] dark:shadow-[2px_2px_0px_rgba(255,255,255,0.5)]">
                   <p className="text-[7px] md:text-[8px] font-black uppercase text-black dark:text-white mb-1 tracking-widest">BNSP</p>
-                  <p className="text-[9px] md:text-[10px] font-black text-[#2B5CE6] dark:text-[#5b82ff] leading-tight uppercase">Certified <br />Programmer</p>
+                  <p className="text-[9px] md:text-[10px] font-black text-[#2B5CE6] dark:text-[#5b82ff] leading-tight uppercase">Programmer <br />Feb 2026–Feb 2029</p>
                 </div>
                 <div className="bg-white dark:bg-black p-3 border-2 border-black dark:border-white text-left shadow-[2px_2px_0px_rgba(0,0,0,1)] dark:shadow-[2px_2px_0px_rgba(255,255,255,0.5)]">
                   <p className="text-[7px] md:text-[8px] font-black uppercase text-black dark:text-white mb-1 tracking-widest">TOEFL</p>
@@ -140,15 +140,17 @@ export default function ProfileCard() {
           </div>
 
           {/* Download Button - Brutalist */}
-          <m.button
-            className="w-full mt-6 md:mt-8 py-4 md:py-5 px-6 bg-[#FF4D00] text-black font-black uppercase border-2 border-black dark:border-white shadow-[4px_4px_0px_rgba(0,0,0,1)] dark:shadow-[4px_4px_0px_rgba(255,255,255,0.5)] hover:shadow-[6px_6px_0px_rgba(0,0,0,1)] dark:hover:shadow-[6px_6px_0px_rgba(255,255,255,0.5)] hover:-translate-y-1 hover:-translate-x-1 transition-all group/btn"
+          <m.a
+            className="block w-full mt-6 md:mt-8 py-4 md:py-5 px-6 bg-[#FF4D00] text-black font-black uppercase border-2 border-black dark:border-white shadow-[4px_4px_0px_rgba(0,0,0,1)] dark:shadow-[4px_4px_0px_rgba(255,255,255,0.5)] hover:shadow-[6px_6px_0px_rgba(0,0,0,1)] dark:hover:shadow-[6px_6px_0px_rgba(255,255,255,0.5)] hover:-translate-y-1 hover:-translate-x-1 transition-all group/btn"
             whileTap={{ scale: 0.98 }}
-            onClick={() => window.open('files/cv_ari_awaludin.pdf', '_blank')}
+            href="/files/cv_ari_awaludin.pdf"
+            target="_blank"
+            rel="noopener noreferrer"
           >
             <div className="flex items-center justify-center gap-2 md:gap-3 text-xs md:text-sm tracking-widest">
               Access CV <FaDownload className="group-hover/btn:translate-y-1 transition-transform" />
             </div>
-          </m.button>
+          </m.a>
         </div>
       </div>
     </m.div>

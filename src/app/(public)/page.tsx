@@ -4,10 +4,9 @@ import ProjectList from '@/components/Projects/ProjectList';
 import CertificateSection from '@/components/Certificates/CertificateSection';
 import ContactSection from '@/components/Contact/ContactSection';
 
-import { projectsData } from '@/constants/projects';
+import { personalProjects, projectsData } from '@/constants/projects';
 import { certificatesData } from '@/constants/certificates';
-import { experienceData } from '@/constants/about';
-import { skills as staticSkills } from '@/constants/about';
+import { experienceData, skills } from '@/constants/about';
 
 // Full static — rendered once at build time, zero runtime overhead
 export const dynamic = 'force-static';
@@ -21,33 +20,13 @@ export default function Page() {
     (a, b) => new Date(b.issued_at).getTime() - new Date(a.issued_at).getTime()
   );
 
-  // Map experience static data
-  const experiences = experienceData.map((exp, index) => ({
-    id: `static-exp-${index}`,
-    position: exp.role,
-    company: exp.company,
-    period: exp.period,
-    description: exp.description,
-    type: exp.type,
-    brand_color: exp.brandColor,
-    sort_order: index + 1,
-  }));
-
-  // Map skills static data
-  const skills = staticSkills.map((s, idx) => ({
-    id: `static-${idx}`,
-    name: s.name,
-    category: s.category,
-    icon_key: s.icon_key,
-  }));
-
   return (
     <>
       {/* Hero Section */}
       <Hero />
 
       {/* About Section */}
-      <AboutSection experiences={experiences} skills={skills} />
+      <AboutSection experiences={experienceData} skills={skills} />
 
       {/* Projects Section */}
       <section id="portfolio" className="py-20 md:py-32 relative overflow-hidden bg-white dark:bg-[#1a1c23] border-b-4 border-black dark:border-white transition-colors duration-150">
@@ -63,6 +42,22 @@ export default function Page() {
           </div>
 
           <ProjectList projects={projects} />
+
+          <section aria-labelledby="personal-projects" className="mt-16 border-t-2 border-black pt-8 dark:border-white">
+            <h3 id="personal-projects" className="mb-6 text-2xl font-black uppercase tracking-tight text-black dark:text-white">Personal projects</h3>
+            <dl className="grid gap-x-10 gap-y-6 sm:grid-cols-2">
+              {personalProjects.map((project) => (
+                <div key={project.title}>
+                  <dt className="font-bold text-black dark:text-white">
+                    {project.url ? (
+                      <a href={project.url} className="underline decoration-2 underline-offset-4">{project.title}</a>
+                    ) : project.title}
+                  </dt>
+                  <dd className="mt-1 text-sm leading-relaxed text-gray-700 dark:text-gray-300">{project.description}</dd>
+                </div>
+              ))}
+            </dl>
+          </section>
         </div>
       </section>
 

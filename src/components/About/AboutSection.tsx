@@ -16,9 +16,11 @@ const ServicesTab = dynamic(() => import('./Tabs/ServicesTab'), {
   loading: () => <div className="w-full min-h-[420px] bg-shimmer" />,
 });
 
+import type { Experience, Skill } from '@/constants/about';
+
 interface AboutSectionProps {
-  experiences: any[];
-  skills: any[];
+  experiences: Experience[];
+  skills: Skill[];
 }
 
 export default function AboutSection({ experiences, skills }: AboutSectionProps) {

@@ -35,7 +35,7 @@ export function getRootJsonLd() {
         },
         sameAs: [
           'https://github.com/AriHyuk',
-          'https://linkedin.com/in/ari-awaludin',
+          'https://linkedin.com/in/ariawaludin',
           'https://twitter.com/arihyuk',
         ],
         knowsAbout: [
@@ -52,12 +52,12 @@ export function getRootJsonLd() {
           'Laravel',
           'Google Cloud Platform',
           'Docker',
-          'Kubernetes',
+          'AWS EC2',
           'PostgreSQL',
           'MySQL',
           'Tailwind CSS',
           'Clean Architecture',
-          'Microservices',
+          'Automated Testing',
         ],
       },
       {

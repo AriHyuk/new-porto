@@ -27,7 +27,7 @@ function SkillCard({ skill }: { skill: Skill }) {
         <div className="relative group/icon">
           <div
             className="relative w-12 h-12 flex items-center justify-center bg-white dark:bg-black border-2 border-black dark:border-white transition-transform duration-150 group-hover:scale-110 shadow-[2px_2px_0px_rgba(0,0,0,1)] dark:shadow-[2px_2px_0px_rgba(255,255,255,0.5)]"
-            style={{ color: skill.color }}
+            style={{ color: getSkillColor(skill.icon_key) }}
           >
             <SkillIcon iconKey={skill.icon_key} className="text-2xl" />
           </div>
@@ -114,13 +114,9 @@ export default function SkillsTab({ skills }: SkillsTabProps) {
           variants={containerVariants}
           className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4"
         >
-          {filteredSkills.map((skill) => {
-            const brandColor = getSkillColor(skill.icon_key);
-            const enrichedSkill = { ...skill, color: brandColor };
-            return (
-              <SkillCard key={skill.name} skill={enrichedSkill as any} />
-            );
-          })}
+          {filteredSkills.map((skill) => (
+            <SkillCard key={skill.name} skill={skill} />
+          ))}
         </m.div>
       </AnimatePresence>
     </div>

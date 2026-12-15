@@ -28,7 +28,7 @@ export default function Hero() {
           {/* Badge pill */}
           <div className="inline-flex items-center w-fit">
             <span className="bg-[#2B5CE6] text-white text-[9px] xs:text-[10px] sm:text-xs font-black uppercase tracking-widest px-3 py-1.5 sm:px-4 sm:py-2 border-2 border-black shadow-[3px_3px_0px_rgba(0,0,0,1)]">
-              I BUILD SYSTEMS THAT SCALE &nbsp;&lt;/&gt;
+              BNSP-certified programmer
             </span>
           </div>
 
@@ -50,8 +50,8 @@ export default function Hero() {
 
           {/* Description */}
           <p className="text-gray-700 dark:text-gray-300 text-sm md:text-base lg:text-lg max-w-md leading-relaxed font-medium border-l-4 border-[#2B5CE6] pl-4">
-            Building end-to-end web applications — from intuitive user interfaces
-            to scalable backend systems. Architecture-obsessed, detail-oriented.
+            I build training platforms for BSN and marketplaces for campus and retail teams.
+            My work spans database design, automated tests and deployment.
           </p>
 
           {/* CTA */}

@@ -8,7 +8,7 @@ const contactInfo = [
   {
     icon: <FaMapMarkerAlt />,
     label: 'Location',
-    value: 'Serang, Indonesia',
+    value: 'Kab. Serang, Banten',
     href: null,
     color: 'bg-[#FF4D00]',
     showTime: true
@@ -31,7 +31,7 @@ const contactInfo = [
     icon: <FaLinkedin />,
     label: 'LinkedIn',
     value: 'Ari Awaludin',
-    href: 'https://linkedin.com/in/ari-awaludin',
+    href: 'https://linkedin.com/in/ariawaludin',
     color: 'bg-[#2B5CE6]',
   },
 ];
