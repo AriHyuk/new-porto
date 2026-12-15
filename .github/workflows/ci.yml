@@ -1,21 +1,24 @@
-name: 🛡️ CI — Lint, Build & E2E Test
+name: 🛡️ CI/CD — Lint, Build, E2E & Deploy
 
 on:
   push:
     branches: ['**']             # Berjalan di SEMUA branch
   pull_request:
     branches: ['main']           # Khusus PR ke main
+  workflow_dispatch:             # Izinkan re-deploy / rollback manual dari GitHub UI
 
-# Batalkan run lama kalau ada push baru di branch yang sama
+# Batalkan run lama kalau ada push baru di branch non-main (jangan potong deploy production di main)
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
 
 jobs:
   ci:
     name: CI Pipeline
     runs-on: ubuntu-24.04
     timeout-minutes: 15
+    permissions:
+      contents: read
 
     steps:
       # 1. Checkout kode
@@ -45,6 +48,8 @@ jobs:
       # 6. Build Next.js (validasi build dan generate next-env.d.ts)
       - name: 🏗️ Build Next.js
         run: pnpm run build
+        env:
+          NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY: ${{ secrets.NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY }}
 
       # 7. TypeScript Type Check (Berjalan setelah build agar next-env.d.ts sudah ada)
       - name: 🔍 TypeScript type check
@@ -76,3 +81,85 @@ jobs:
           name: playwright-report
           path: playwright-report/
           retention-days: 7
+
+      # 11. Upload static export out/ untuk deploy ke VPS (hanya main)
+      - name: 📤 Upload static build artifact
+        uses: actions/upload-artifact@v4
+        if: (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && github.ref == 'refs/heads/main'
+        with:
+          name: static-site-out
+          path: out/
+          if-no-files-found: error
+          retention-days: 3
+
+  deploy:
+    name: Deploy to VPS
+    needs: ci
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    if: (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && github.ref == 'refs/heads/main'
+    environment:
+      name: production
+      url: https://ariawaludin.my.id
+
+    steps:
+      - name: 📥 Download static build artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: static-site-out
+          path: out/
+
+      - name: 🔐 Validate deployment secrets
+        env:
+          VPS_HOST: ${{ secrets.VPS_HOST }}
+          VPS_USER: ${{ secrets.VPS_USER }}
+          VPS_SSH_KEY: ${{ secrets.VPS_SSH_KEY }}
+        run: |
+          missing=()
+          [ -z "$VPS_HOST" ] && missing+=("VPS_HOST")
+          [ -z "$VPS_USER" ] && missing+=("VPS_USER")
+          [ -z "$VPS_SSH_KEY" ] && missing+=("VPS_SSH_KEY")
+          if [ ${#missing[@]} -gt 0 ]; then
+            echo "::error::Missing required GitHub Secrets: ${missing[*]}"
+            exit 1
+          fi
+
+      - name: 🚀 Sync out/ to VPS via rsync
+        env:
+          VPS_HOST: ${{ secrets.VPS_HOST }}
+          VPS_USER: ${{ secrets.VPS_USER }}
+          VPS_SSH_KEY: ${{ secrets.VPS_SSH_KEY }}
+          VPS_PORT: ${{ secrets.VPS_PORT || '22' }}
+          VPS_DEPLOY_PATH: ${{ secrets.VPS_DEPLOY_PATH || '/srv/new-porto/out' }}
+          VPS_SSH_KNOWN_HOSTS: ${{ secrets.VPS_SSH_KNOWN_HOSTS }}
+        run: |
+          set -euo pipefail
+          mkdir -p ~/.ssh
+          chmod 700 ~/.ssh
+
+          printf '%s\n' "$VPS_SSH_KEY" > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+
+          if [ -n "$VPS_SSH_KNOWN_HOSTS" ]; then
+            printf '%s\n' "$VPS_SSH_KNOWN_HOSTS" > ~/.ssh/known_hosts
+          else
+            ssh-keyscan -p "$VPS_PORT" -H "$VPS_HOST" >> ~/.ssh/known_hosts
+          fi
+          chmod 644 ~/.ssh/known_hosts
+
+          ssh -i ~/.ssh/deploy_key -p "$VPS_PORT" -o StrictHostKeyChecking=yes -o UserKnownHostsFile=~/.ssh/known_hosts "$VPS_USER@$VPS_HOST" "mkdir -p '$VPS_DEPLOY_PATH'"
+
+          rsync -az --delete --delay-updates --delete-delay \
+            -e "ssh -i ~/.ssh/deploy_key -p $VPS_PORT -o StrictHostKeyChecking=yes -o UserKnownHostsFile=~/.ssh/known_hosts" \
+            out/ "$VPS_USER@$VPS_HOST:$VPS_DEPLOY_PATH/"
+
+      - name: 🧹 Cleanup SSH key
+        if: always()
+        run: rm -f ~/.ssh/deploy_key
+
+      - name: 🩺 Post-deploy health check
+        run: |
+          curl -fsS -I --max-time 15 https://ariawaludin.my.id/
+          curl -fsS -I --max-time 15 https://ariawaludin.my.id/og-image.png
