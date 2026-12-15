@@ -21,6 +21,7 @@ export interface Experience {
   description: string;
   type: 'Internship' | 'Fulltime' | 'Freelance' | 'Project' | 'Academic' | 'Organization';
   brandColor: string;
+  projectSlug?: string;
 }
 
 export interface Service {
@@ -108,6 +109,7 @@ export const experienceData: Experience[] = [
     company: 'Pusbang SDM SPK · Badan Standardisasi Nasional (BSN)',
     type: 'Internship',
     brandColor: '#007CA6',
+    projectSlug: 'diklat-bsn',
     description: 'Independently relaunched Portal Diklat BSN. In a two-person team, built UKOM Terpadu with timed exams and automatic scoring, and Si MASLINE with a traceable licensing workflow. Contributed to core SIJAFUNG modules before handover.',
   },
   {
@@ -140,6 +142,7 @@ export const experienceData: Experience[] = [
     company: 'Universitas Pamulang',
     type: 'Academic',
     brandColor: '#3B82F6',
+    projectSlug: 'labshare-unpam',
     description: 'Partnered with the Islamic Economics study program to build a Laravel and React marketplace with installment payments and independently managed vendor inventories.',
   },
   {
@@ -148,6 +151,7 @@ export const experienceData: Experience[] = [
     company: 'PT Fajar Putra Cikande',
     type: 'Internship',
     brandColor: '#F59E0B',
+    projectSlug: 'fajar-putra-cikande',
     description: 'Worked in a team of three. Designed the database schema, implemented backend logic and interfaces, and tested my assigned modules.',
   },
   {

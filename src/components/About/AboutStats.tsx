@@ -2,6 +2,9 @@
 
 import { m } from 'framer-motion';
 import { containerVariants, itemVariants } from '@/utils/animation';
+import { projectsData, personalProjects } from '@/constants/projects';
+import { skills } from '@/constants/about';
+import { certificatesData } from '@/constants/certificates';
 
 interface Stat {
   label: string;
@@ -15,9 +18,9 @@ interface AboutStatsProps {
 
 const FALLBACK_STATS: Stat[] = [
   { label: 'University GPA', value: '3.53', suffix: '/4.00' },
-  { label: 'Diklat bundle reduction', value: '97', suffix: '%' },
-  { label: 'Diklat PHPUnit tests', value: '380', suffix: '+' },
-  { label: 'Diklat initial bundle', value: '108', suffix: 'KB' },
+  { label: 'Shipped Projects', value: String(projectsData.length + personalProjects.length), suffix: '+' },
+  { label: 'Tech & Tools', value: String(skills.length), suffix: '' },
+  { label: 'Certifications', value: String(certificatesData.length), suffix: '+' },
 ];
 
 interface StatCardProps {
@@ -32,9 +35,11 @@ function StatCard({ stat }: StatCardProps) {
     >
       <div className="flex items-baseline justify-center gap-0.5 text-2xl sm:text-3xl lg:text-4xl font-black text-black dark:text-white mb-2 tracking-tighter group-hover:text-black dark:group-hover:text-white transition-colors leading-none tabular-nums">
         <span>{stat.value}</span>
-        <span className="text-xs md:text-sm font-black text-[#2B5CE6] group-hover:text-black dark:text-[#5b82ff] dark:group-hover:text-white">
-          {stat.suffix}
-        </span>
+        {stat.suffix && (
+          <span className="text-xs md:text-sm font-black text-[#2B5CE6] group-hover:text-black dark:text-[#5b82ff] dark:group-hover:text-white">
+            {stat.suffix}
+          </span>
+        )}
       </div>
       <p className="text-[10px] md:text-[11px] font-black uppercase tracking-[0.12em] leading-snug text-gray-700 dark:text-gray-300 group-hover:text-black dark:group-hover:text-white transition-colors">
         {stat.label}

@@ -73,27 +73,53 @@ export const projectsData: Project[] = [
   },
 ];
 
-export const personalProjects = [
+export interface PersonalProject {
+  title: string;
+  category: string;
+  accentColor: string;
+  description: string;
+  tags: string[];
+  url?: string;
+  demoUrl?: string;
+}
+
+export const personalProjects: PersonalProject[] = [
   {
     title: 'Researcher AI',
+    category: 'AI & Cloud',
+    accentColor: '#2B5CE6',
     description: 'A research assistant that extracts new keywords from papers. Reviewer, writer and validator agents run on Vertex AI. I migrated the Streamlit interface to React and FastAPI and deployed it with Docker.',
+    tags: ['Vertex AI', 'React', 'FastAPI', 'Docker'],
   },
   {
     title: 'go-finance',
+    category: 'Backend',
+    accentColor: '#00ADD8',
     description: 'A personal finance app built with Go and Gin for tracking balances, top-ups and transfers.',
+    tags: ['Go', 'Gin', 'REST API'],
     url: 'https://github.com/AriHyuk/go-finance',
   },
   {
     title: 'Smart Tourism App',
+    category: 'Mobile',
+    accentColor: '#8B5CF6',
     description: 'A Kotlin app that lets international visitors explore destinations through photos and maps.',
+    tags: ['Kotlin', 'Android', 'Maps'],
     url: 'https://github.com/AriHyuk/Smart-TourismAPP',
   },
   {
     title: 'CronPay',
+    category: 'Mobile',
+    accentColor: '#10B981',
     description: 'A Kotlin bill and subscription tracker for students living away from home.',
+    tags: ['Kotlin', 'Android'],
   },
   {
     title: 'Speaksy',
+    category: 'Accessibility',
+    accentColor: '#FF4D00',
     description: 'Speech practice for children with special needs. Built with React and the Web Speech API, it uses Levenshtein distance to compare a spoken response with a target word.',
+    tags: ['React', 'Web Speech API', 'Levenshtein'],
+    demoUrl: 'https://gotalk-app.vercel.app/',
   },
 ];
