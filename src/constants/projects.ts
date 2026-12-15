@@ -2,6 +2,34 @@ import { Project } from '@/types';
 
 export const projectsData: Project[] = [
   {
+    id: 'project-3',
+    slug: 'diklat-bsn',
+    title: 'Portal Diklat BSN',
+    description:
+      'Independently revamped and launched the official National Standardization Agency (BSN) Training Service Portal (Pusbang SDM SPK)—a national platform that had been stalled for 2 years—taking ownership in October 2026 through Public Go-Live on December 15, 2026.',
+    summary:
+      'Solo revamp and public go-live of the National Standardization Agency (BSN) training portal—cutting initial bundle by 97% (4.64 MB → 108 KB), hardening OWASP security, and delivering 380+ automated tests.',
+    challenge:
+      'Reviving a 2-year stalled national government training platform solo under tight go-live deadlines while resolving a 4.64 MB frontend bundle bottleneck, slow database queries, and strict penetration testing / OWASP security findings.',
+    contribution:
+      'Led end-to-end engineering solo from October to Public Go-Live on December 15, 2026: slashed initial frontend bundle by 97% (4.64 MB → 108 KB) via Vite/Rollup code-splitting and optimized database queries to <15 ms with MySQL & Redis caching; hardened production security against OWASP & pentest findings (RBAC/IDOR isolation, HTML sanitization, SSRF protection, private storage for sensitive records/signatures, and rate limiting); built 380+ PHPUnit tests, Playwright E2E coverage, Google Sheets test case tracking, Postman API collections, PRD, ADRs, deployment runbooks, and user guides.',
+    key_features: [
+      '97% Bundle Reduction (4.64 MB → 108 KB via Vite/Rollup)',
+      'Sub-15 ms Database Queries & Redis Caching',
+      'OWASP & Pentest Hardening (RBAC/IDOR, SSRF, Rate Limiting)',
+      'Private Storage for Sensitive Data & Digital Signatures',
+      '380+ PHPUnit & Playwright E2E Automated Tests',
+      'Full Engineering Docs (Postman, PRD, ADR, Runbook, QA Sheets)',
+    ],
+    category: 'Fullstack',
+    image_url: '/projects/diklat-bsn.webp',
+    tech_stack: ['Laravel', 'React', 'MySQL', 'Redis', 'Vite', 'TailwindCSS', 'PHPUnit', 'Playwright'],
+    demo_url: 'https://diklat.bsn.go.id/',
+    repo_url: null,
+    sort_order: 1,
+    created_at: '2026-12-15T00:00:00.000Z',
+  },
+  {
     id: 'project-1',
     slug: 'labshare-unpam',
     title: 'LabShare UNPAM',
@@ -15,7 +43,7 @@ export const projectsData: Project[] = [
     tech_stack: ['Laravel', 'React', 'MySQL', 'TailwindCSS'],
     demo_url: 'https://labshare.unpam.ac.id/',
     repo_url: null,
-    sort_order: 1,
+    sort_order: 2,
     additional_images: [
       '/projects/labshare-catalog.webp',
       '/projects/labshare-dashboard.webp',
@@ -36,7 +64,7 @@ export const projectsData: Project[] = [
     tech_stack: ['Next.js', 'TypeScript', 'Framer Motion', 'TailwindCSS'],
     demo_url: 'https://www.fajarputracikande.co.id/',
     repo_url: 'https://github.com/AriHyuk',
-    sort_order: 2,
+    sort_order: 3,
     additional_images: [
       '/projects/fpc-careers.webp',
       '/projects/fpc-services.webp',

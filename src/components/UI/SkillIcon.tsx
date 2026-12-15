@@ -17,8 +17,10 @@ import {
   SiJira,
   SiDocker,
   SiMysql,
+  SiRedis,
+  SiVite,
 } from 'react-icons/si';
-import { VscChecklist } from 'react-icons/vsc';
+import { VscBeaker, VscChecklist } from 'react-icons/vsc';
 import { TbTestPipe } from 'react-icons/tb';
 
 const icons: Record<string, React.ElementType> = {
@@ -51,10 +53,13 @@ const icons: Record<string, React.ElementType> = {
   framer: SiFramer,
   'framer-motion': SiFramer,
   framermotion: SiFramer,
+  redis: SiRedis,
+  vite: SiVite,
 
   // Testing & Management
   testing: TbTestPipe,
   playwright: TbTestPipe,
+  phpunit: VscBeaker,
   agile: VscChecklist,
   scrum: VscChecklist,
   jira: SiJira,
@@ -87,11 +92,14 @@ export const skillColors: Record<string, string> = {
   golang: '#00ADD8',
   laravel: '#FF2D20',
   gcp: '#4285F4',
+  redis: '#DC382D',
+  vite: '#646CFF',
   framer: '#0055FF',
   'framer-motion': '#0055FF',
   framermotion: '#0055FF',
   testing: '#2EAD33',
   playwright: '#2EAD33',
+  phpunit: '#3C9CD7',
   agile: '#0052CC',
   scrum: '#0052CC',
   jira: '#0052CC',
