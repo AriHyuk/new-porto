@@ -27,36 +27,53 @@ export function useCountUp({
 }: UseCountUpOptions) {
   const [count, setCount] = useState(0);
   const ref = useRef<HTMLDivElement>(null);
-  const hasAnimated = useRef(false);
+  const completedRef = useRef(false);
   const rafRef = useRef<number | null>(null);
 
   useEffect(() => {
+    completedRef.current = false;
     const element = ref.current;
     if (!element) return;
+
+    const prefersReducedMotion =
+      typeof window !== 'undefined' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    const startAnimation = () => {
+      if (prefersReducedMotion || duration <= 0) {
+        completedRef.current = true;
+        setCount(target);
+        return;
+      }
+
+      let startTime: number | null = null;
+
+      const tick = (now: number) => {
+        if (startTime === null) startTime = now;
+        const elapsed = Math.max(0, now - startTime);
+        const progress = Math.min(elapsed / duration, 1);
+
+        if (progress >= 1) {
+          completedRef.current = true;
+          rafRef.current = null;
+          setCount(target);
+          return;
+        }
+
+        const current = easing(progress) * target;
+        setCount(parseFloat(current.toFixed(decimals)));
+        rafRef.current = requestAnimationFrame(tick);
+      };
+
+      rafRef.current = requestAnimationFrame(tick);
+    };
 
     const observer = new IntersectionObserver(
       (entries) => {
         const [entry] = entries;
-        if (entry.isIntersecting && !hasAnimated.current) {
-          hasAnimated.current = true;
+        if (entry.isIntersecting && !completedRef.current && rafRef.current === null) {
           observer.disconnect();
-
-          const startTime = performance.now();
-
-          const tick = (now: number) => {
-            const elapsed = now - startTime;
-            const progress = Math.min(elapsed / duration, 1);
-            const easedProgress = easing(progress);
-            const current = easedProgress * target;
-
-            setCount(parseFloat(current.toFixed(decimals)));
-
-            if (progress < 1) {
-              rafRef.current = requestAnimationFrame(tick);
-            }
-          };
-
-          rafRef.current = requestAnimationFrame(tick);
+          startAnimation();
         }
       },
       { threshold: 0.3 }
@@ -68,6 +85,7 @@ export function useCountUp({
       observer.disconnect();
       if (rafRef.current !== null) {
         cancelAnimationFrame(rafRef.current);
+        rafRef.current = null;
       }
     };
   }, [target, duration, decimals, easing]);
