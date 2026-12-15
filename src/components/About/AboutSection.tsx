@@ -8,27 +8,21 @@ import AboutStats from './AboutStats';
 import SkillsTab from './Tabs/SkillsTab';
 import { containerVariants, tabVariants, entryVariants } from '@/utils/animation';
 
-const ExperienceTab = dynamic(() => import('./Tabs/ExperienceTab'), {
-  loading: () => <div className="w-full min-h-[420px] bg-shimmer" />,
-});
-
 const ServicesTab = dynamic(() => import('./Tabs/ServicesTab'), {
   loading: () => <div className="w-full min-h-[420px] bg-shimmer" />,
 });
 
-import type { Experience, Skill } from '@/constants/about';
+import type { Skill } from '@/constants/about';
 
 interface AboutSectionProps {
-  experiences: Experience[];
   skills: Skill[];
 }
 
-export default function AboutSection({ experiences, skills }: AboutSectionProps) {
+export default function AboutSection({ skills }: AboutSectionProps) {
   const [activeTab, setActiveTab] = useState('skills');
 
   const tabs = [
     { id: 'skills', label: 'Skills' },
-    { id: 'experience', label: 'Experience' },
     { id: 'services', label: 'Services' },
   ];
 
@@ -36,8 +30,6 @@ export default function AboutSection({ experiences, skills }: AboutSectionProps)
     switch (activeTab) {
       case 'skills':
         return <SkillsTab skills={skills} />;
-      case 'experience':
-        return <ExperienceTab experiences={experiences} />;
       case 'services':
         return <ServicesTab />;
       default:
@@ -119,6 +111,23 @@ export default function AboutSection({ experiences, skills }: AboutSectionProps)
                     {renderTabContent()}
                   </m.div>
                 </AnimatePresence>
+              </div>
+
+              {/* Shortcut to 3D Project Gallery & Career Timeline */}
+              <div className="mt-8 pt-6 border-t-2 border-black dark:border-white flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+                <p className="text-xs font-bold uppercase tracking-wider text-gray-600 dark:text-gray-400">
+                  Looking for 3D Project Gallery &amp; Career Timeline?
+                </p>
+                <a
+                  href="#portfolio"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    document.getElementById('portfolio')?.scrollIntoView({ behavior: 'smooth' });
+                  }}
+                  className="px-4 py-2 bg-[#CCFF00] text-black text-xs font-black uppercase tracking-widest border-2 border-black shadow-[3px_3px_0px_#000] hover:bg-[#FF4D00] transition-colors cursor-pointer shrink-0"
+                >
+                  Explore 3D Gallery ↓
+                </a>
               </div>
             </div>
           </m.div>

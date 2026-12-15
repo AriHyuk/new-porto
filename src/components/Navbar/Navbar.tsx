@@ -55,7 +55,7 @@ export default function Navbar() {
   const navLinks = [
     { id: 'hero', label: 'Home' },
     { id: 'about', label: 'About' },
-    { id: 'portfolio', label: 'Projects' },
+    { id: 'portfolio', label: 'Gallery' },
     { id: 'certificates', label: 'Certs' },
   ];
 

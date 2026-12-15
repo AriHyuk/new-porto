@@ -2,6 +2,7 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   output: "export",
+  transpilePackages: ['three'],
   experimental: {
     // Optimize imports to reduce bundle size
     optimizePackageImports: ['framer-motion', 'react-icons'],
