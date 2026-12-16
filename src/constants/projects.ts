@@ -30,6 +30,33 @@ export const projectsData: Project[] = [
     created_at: '2026-12-15T00:00:00.000Z',
   },
   {
+    id: 'project-4',
+    slug: 'sijafung-bsn',
+    title: 'SiJafung BSN',
+    description:
+      'Official National Standardization Agency (BSN) Functional Position Information System (Sistem Informasi Jabatan Fungsional Bidang Standardisasi & Penilaian Kesesuaian) for managing Analis Standardisasi and Metrolog data, dissemination, activities, and public satisfaction ratings.',
+    summary:
+      'National Functional Position Information System (BSN)—contributed backend MinIO/S3 media streaming proxy, PHPUnit feature tests, admin view fixes, Pusdatin deployment guide, and supporting technical documentation.',
+    challenge:
+      'Serving private documents and media from internal MinIO/S3 object storage safely through the application layer without exposing internal storage endpoints, while keeping production deployments and handovers reproducible for Pusdatin infrastructure.',
+    contribution:
+      'Contributed to core SIJAFUNG modules before handover: built the backend MinIO/S3 media and document streaming proxy with storage health diagnostics, wrote PHPUnit feature tests for stream and download endpoints, fixed admin section view components, and authored the Pusdatin deployment guide alongside supporting technical documentation.',
+    key_features: [
+      'Backend Media & Document Streaming Proxy (MinIO / S3)',
+      'PHPUnit Feature Tests for Stream & Download Endpoints',
+      'Storage Health Diagnostics & Production Endpoint Hardening',
+      'Admin Section View Fixes & Functional Position Portal',
+      'Pusdatin Deployment Guide & Technical Documentation',
+    ],
+    category: 'Fullstack',
+    image_url: '/projects/sijafung-bsn.webp',
+    tech_stack: ['Laravel', 'PHP', 'MySQL', 'TailwindCSS', 'Vite', 'PHPUnit'],
+    demo_url: 'https://sijafung.bsn.go.id/',
+    repo_url: null,
+    sort_order: 2,
+    created_at: '2026-11-13T00:00:00.000Z',
+  },
+  {
     id: 'project-1',
     slug: 'labshare-unpam',
     title: 'LabShare UNPAM',
@@ -43,7 +70,7 @@ export const projectsData: Project[] = [
     tech_stack: ['Laravel', 'React', 'MySQL', 'TailwindCSS'],
     demo_url: 'https://labshare.unpam.ac.id/',
     repo_url: null,
-    sort_order: 2,
+    sort_order: 3,
     created_at: '2025-06-15T00:00:00.000Z',
   },
   {
@@ -60,7 +87,7 @@ export const projectsData: Project[] = [
     tech_stack: ['Next.js', 'TypeScript', 'Framer Motion', 'TailwindCSS'],
     demo_url: 'https://www.fajarputracikande.co.id/',
     repo_url: null,
-    sort_order: 3,
+    sort_order: 4,
     created_at: '2025-08-01T00:00:00.000Z',
   },
 ];

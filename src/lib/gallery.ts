@@ -17,8 +17,12 @@ const EXHIBIT_META_BY_URL: Record<string, { aspectRatio: number; caption: string
     aspectRatio: 1024 / 500,
     caption: 'Public Training Portal Overview',
   },
+  '/projects/sijafung-bsn.webp': {
+    aspectRatio: 1024 / 500,
+    caption: 'Functional Position Information System',
+  },
   '/projects/labshare.webp': {
-    aspectRatio: 1200 / 900,
+    aspectRatio: 1024 / 500,
     caption: 'Marketplace Landing & Overview',
   },
   '/projects/fpc.webp': {
@@ -29,12 +33,14 @@ const EXHIBIT_META_BY_URL: Record<string, { aspectRatio: number; caption: string
 
 const ACCENT_BY_SLUG: Record<string, string> = {
   'diklat-bsn': '#2B5CE6',
+  'sijafung-bsn': '#007CA6',
   'labshare-unpam': '#10B981',
   'fajar-putra-cikande': '#FF4D00',
 };
 
 const SHORT_LABEL_BY_SLUG: Record<string, string> = {
   'diklat-bsn': 'Diklat BSN',
+  'sijafung-bsn': 'SiJafung BSN',
   'labshare-unpam': 'LabShare',
   'fajar-putra-cikande': 'Fajar Putra',
 };
