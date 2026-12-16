@@ -44,10 +44,6 @@ export const projectsData: Project[] = [
     demo_url: 'https://labshare.unpam.ac.id/',
     repo_url: null,
     sort_order: 2,
-    additional_images: [
-      '/projects/labshare-catalog.webp',
-      '/projects/labshare-dashboard.webp',
-    ],
     created_at: '2025-06-15T00:00:00.000Z',
   },
   {
@@ -65,10 +61,6 @@ export const projectsData: Project[] = [
     demo_url: 'https://www.fajarputracikande.co.id/',
     repo_url: null,
     sort_order: 3,
-    additional_images: [
-      '/projects/fpc-careers.webp',
-      '/projects/fpc-services.webp',
-    ],
     created_at: '2025-08-01T00:00:00.000Z',
   },
 ];

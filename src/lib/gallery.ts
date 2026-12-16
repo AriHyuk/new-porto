@@ -21,25 +21,9 @@ const EXHIBIT_META_BY_URL: Record<string, { aspectRatio: number; caption: string
     aspectRatio: 1200 / 900,
     caption: 'Marketplace Landing & Overview',
   },
-  '/projects/labshare-catalog.webp': {
-    aspectRatio: 1200 / 670,
-    caption: 'Multi-Vendor Product Catalog',
-  },
-  '/projects/labshare-dashboard.webp': {
-    aspectRatio: 1200 / 670,
-    caption: 'Vendor & Installment Dashboard',
-  },
   '/projects/fpc.webp': {
     aspectRatio: 1200 / 900,
     caption: 'Corporate & Outsourcing Portal',
-  },
-  '/projects/fpc-careers.webp': {
-    aspectRatio: 1200 / 670,
-    caption: 'Recruitment & Careers Hub',
-  },
-  '/projects/fpc-services.webp': {
-    aspectRatio: 1200 / 670,
-    caption: 'Business Services Showcase',
   },
 };
 
