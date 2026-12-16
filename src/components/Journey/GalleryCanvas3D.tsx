@@ -925,20 +925,23 @@ export default function GalleryCanvas3D({
   const dragStartXRef = useRef(0);
   const dragOffsetRef = useRef(0);
   const hasDraggedRef = useRef(false);
+  const isMountedRef = useRef(true);
+  const cleanupContextLostRef = useRef<(() => void) | null>(null);
   const [webglReady, setWebglReady] = useState(true);
 
   useEffect(() => {
+    isMountedRef.current = true;
     if (!hasWebGLSupport()) {
       setWebglReady(false);
       onFallbackToGrid?.();
     }
-  }, [onFallbackToGrid]);
-
-  useEffect(() => {
     return () => {
+      isMountedRef.current = false;
+      cleanupContextLostRef.current?.();
+      cleanupContextLostRef.current = null;
       document.body.style.cursor = 'auto';
     };
-  }, []);
+  }, [onFallbackToGrid]);
 
   const handlePointerDown = (e: ReactPointerEvent<HTMLDivElement>) => {
     isDraggingRef.current = true;
@@ -1000,10 +1003,17 @@ export default function GalleryCanvas3D({
           camera={{ position: [0.45, 0.24, 4.85], fov: 56, near: 0.1, far: 100 }}
           gl={{ antialias: true, powerPreference: 'high-performance' }}
           onCreated={({ gl }) => {
-            gl.domElement.addEventListener('webglcontextlost', (event) => {
+            cleanupContextLostRef.current?.();
+            const handleContextLost = (event: Event) => {
               event.preventDefault();
-              onFallbackToGrid?.();
-            });
+              if (isMountedRef.current) {
+                onFallbackToGrid?.();
+              }
+            };
+            gl.domElement.addEventListener('webglcontextlost', handleContextLost);
+            cleanupContextLostRef.current = () => {
+              gl.domElement.removeEventListener('webglcontextlost', handleContextLost);
+            };
           }}
         >
           <MuseumCorridorScene

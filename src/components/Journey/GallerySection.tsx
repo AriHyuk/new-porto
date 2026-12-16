@@ -14,7 +14,7 @@ import {
   FaThLarge,
 } from 'react-icons/fa';
 import type { Project } from '@/types';
-import { buildGalleryExhibits, getProjectShortLabel, type GalleryExhibit } from '@/lib/gallery';
+import { buildGalleryExhibits, type GalleryExhibit } from '@/lib/gallery';
 import { hasWebGLSupport } from '@/lib/webgl';
 import ProjectCard from '@/components/Projects/ProjectCard';
 import SkillIcon, { getSkillColor } from '@/components/UI/SkillIcon';
@@ -49,7 +49,6 @@ export default function GallerySection({ projects }: GallerySectionProps) {
   const { resolvedTheme } = useTheme();
   const stageRef = useRef<HTMLDivElement>(null);
 
-  const [selectedSlug, setSelectedSlug] = useState<string>('all');
   const [viewMode, setViewMode] = useState<ViewMode>('grid');
   const [isNearViewport, setIsNearViewport] = useState(false);
   const [activeIndex, setActiveIndex] = useState(0);
@@ -58,29 +57,8 @@ export default function GallerySection({ projects }: GallerySectionProps) {
 
   const allExhibits = useMemo(() => buildGalleryExhibits(projects), [projects]);
 
-  const projectFilters = useMemo(() => {
-    return projects.map((project) => {
-      const count = allExhibits.filter((ex) => ex.project.slug === project.slug).length;
-      return {
-        slug: project.slug,
-        label: getProjectShortLabel(project),
-        count,
-      };
-    });
-  }, [projects, allExhibits]);
-
-  const filteredExhibits = useMemo(() => {
-    if (selectedSlug === 'all') return allExhibits;
-    return allExhibits.filter((ex) => ex.project.slug === selectedSlug);
-  }, [allExhibits, selectedSlug]);
-
-  const filteredProjects = useMemo(() => {
-    if (selectedSlug === 'all') return projects;
-    return projects.filter((p) => p.slug === selectedSlug);
-  }, [projects, selectedSlug]);
-
-  const safeIndex = Math.max(0, Math.min(filteredExhibits.length - 1, activeIndex));
-  const activeExhibit: GalleryExhibit | undefined = filteredExhibits[safeIndex] ?? allExhibits[0];
+  const safeIndex = Math.max(0, Math.min(allExhibits.length - 1, activeIndex));
+  const activeExhibit: GalleryExhibit | undefined = allExhibits[safeIndex] ?? allExhibits[0];
 
   // Auto-upgrade to 3D Gallery on desktop after hydration
   useEffect(() => {
@@ -114,11 +92,6 @@ export default function GallerySection({ projects }: GallerySectionProps) {
     return () => observer.disconnect();
   }, [isNearViewport, viewMode]);
 
-  const handleFilterChange = (slug: string) => {
-    setSelectedSlug(slug);
-    setActiveIndex(0);
-  };
-
   const handleFallbackToGrid = useCallback(() => {
     setWebglSupported(false);
     setViewMode('grid');
@@ -132,38 +105,15 @@ export default function GallerySection({ projects }: GallerySectionProps) {
 
   return (
     <div ref={stageRef} className="w-full space-y-8">
-      {/* Top Toolbar: Project Filters + 3D Gallery / Grid Toggle */}
+      {/* Top Toolbar: Exhibition Summary + 3D Gallery / Grid Toggle */}
       <div className="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4 bg-[#F5F0E8] dark:bg-[#0F1117] border-2 border-black dark:border-white p-3 md:p-4 shadow-[4px_4px_0px_rgba(0,0,0,1)] dark:shadow-[4px_4px_0px_rgba(255,255,255,0.2)]">
-        <div className="flex flex-wrap items-center gap-2">
-          <button
-            type="button"
-            onClick={() => handleFilterChange('all')}
-            className={`px-3.5 py-2 text-[11px] font-black uppercase tracking-wider border-2 border-black dark:border-white transition-all duration-150 cursor-pointer ${
-              selectedSlug === 'all'
-                ? 'bg-[#2B5CE6] text-white shadow-[2px_2px_0px_#000] dark:shadow-[2px_2px_0px_rgba(255,255,255,0.6)] -translate-y-0.5'
-                : 'bg-white dark:bg-[#1a1c23] text-black dark:text-white hover:bg-[#CCFF00] hover:text-black'
-            }`}
-          >
-            All Exhibits ({allExhibits.length})
-          </button>
-
-          {projectFilters.map((pf) => {
-            const active = selectedSlug === pf.slug;
-            return (
-              <button
-                key={pf.slug}
-                type="button"
-                onClick={() => handleFilterChange(pf.slug)}
-                className={`px-3.5 py-2 text-[11px] font-black uppercase tracking-wider border-2 border-black dark:border-white transition-all duration-150 cursor-pointer ${
-                  active
-                    ? 'bg-[#2B5CE6] text-white shadow-[2px_2px_0px_#000] dark:shadow-[2px_2px_0px_rgba(255,255,255,0.6)] -translate-y-0.5'
-                    : 'bg-white dark:bg-[#1a1c23] text-black dark:text-white hover:bg-[#CCFF00] hover:text-black'
-                }`}
-              >
-                {pf.label} ({pf.count})
-              </button>
-            );
-          })}
+        <div className="flex flex-wrap items-center gap-3">
+          <span className="px-3.5 py-2 bg-[#2B5CE6] text-white text-[11px] font-black uppercase tracking-wider border-2 border-black dark:border-white shadow-[2px_2px_0px_#000] dark:shadow-[2px_2px_0px_rgba(255,255,255,0.6)]">
+            {allExhibits.length} Featured Exhibits
+          </span>
+          <span className="text-xs font-black uppercase tracking-wider text-black dark:text-white">
+            Real Production Builds · 1:1 Project Showcase
+          </span>
         </div>
 
         {/* Mode Toggle */}
@@ -208,7 +158,7 @@ export default function GallerySection({ projects }: GallerySectionProps) {
               if (modalState) return;
               if (e.key === 'ArrowRight') {
                 e.preventDefault();
-                setActiveIndex((prev) => Math.min(filteredExhibits.length - 1, prev + 1));
+                setActiveIndex((prev) => Math.min(allExhibits.length - 1, prev + 1));
               } else if (e.key === 'ArrowLeft') {
                 e.preventDefault();
                 setActiveIndex((prev) => Math.max(0, prev - 1));
@@ -222,7 +172,7 @@ export default function GallerySection({ projects }: GallerySectionProps) {
             <div className="relative flex-1 min-h-[440px] lg:min-h-[540px] w-full">
               {isNearViewport ? (
                 <GalleryCanvas3D
-                  exhibits={filteredExhibits}
+                  exhibits={allExhibits}
                   activeIndex={safeIndex}
                   onSelectIndex={setActiveIndex}
                   onInspectExhibit={openExhibitModal}
@@ -240,7 +190,7 @@ export default function GallerySection({ projects }: GallerySectionProps) {
               {/* Top-left floating HUD badge */}
               <div className="pointer-events-none absolute top-4 left-4 z-10 flex flex-wrap items-center gap-2">
                 <span className="px-3 py-1 bg-[#CCFF00] text-black text-[10px] font-black uppercase tracking-widest border-2 border-black shadow-[2px_2px_0px_#000]">
-                  {activeExhibit.code} · {String(safeIndex + 1).padStart(2, '0')} / {String(filteredExhibits.length).padStart(2, '0')}
+                  {activeExhibit.code} · {String(safeIndex + 1).padStart(2, '0')} / {String(allExhibits.length).padStart(2, '0')}
                 </span>
                 <span className="px-3 py-1 bg-white dark:bg-[#1a1c23] text-black dark:text-white text-[10px] font-black uppercase tracking-widest border-2 border-black dark:border-white shadow-[2px_2px_0px_#000]">
                   {safeIndex % 2 === 0 ? 'Left Wall' : 'Right Wall'}
@@ -258,7 +208,7 @@ export default function GallerySection({ projects }: GallerySectionProps) {
             {/* Bottom Exhibition Stepper Strip */}
             <div className="border-t-2 border-black dark:border-white bg-white dark:bg-[#1a1c23] px-4 py-3 flex flex-wrap items-center justify-between gap-3">
               <div className="flex flex-wrap items-center gap-1.5">
-                {filteredExhibits.map((ex, idx) => {
+                {allExhibits.map((ex, idx) => {
                   const isCurrent = idx === safeIndex;
                   return (
                     <button
@@ -266,23 +216,23 @@ export default function GallerySection({ projects }: GallerySectionProps) {
                       type="button"
                       onClick={() => setActiveIndex(idx)}
                       title={`${ex.project.title} — ${ex.caption}`}
-                      className={`px-2 py-1 text-[10px] font-black font-mono border-2 border-black dark:border-white transition-all cursor-pointer ${
+                      className={`px-2.5 py-1 text-[10px] font-black font-mono uppercase border-2 border-black dark:border-white transition-all cursor-pointer ${
                         isCurrent
                           ? 'bg-[#2B5CE6] text-white shadow-[2px_2px_0px_#000] -translate-y-0.5'
                           : 'bg-[#F5F0E8] dark:bg-black text-black dark:text-white hover:bg-[#CCFF00] hover:text-black'
                       }`}
                     >
-                      {ex.code}
+                      {ex.code} · {ex.shortProjectLabel}
                     </button>
                   );
                 })}
               </div>
 
-              {filteredExhibits.length > 1 && (
+              {allExhibits.length > 1 && (
                 <input
                   type="range"
                   min={0}
-                  max={filteredExhibits.length - 1}
+                  max={allExhibits.length - 1}
                   value={safeIndex}
                   onChange={(e) => setActiveIndex(Number(e.target.value))}
                   aria-label="Walk through 3D gallery exhibits"
@@ -416,13 +366,13 @@ export default function GallerySection({ projects }: GallerySectionProps) {
               </button>
 
               <span className="text-xs font-black font-mono text-black dark:text-white">
-                {String(safeIndex + 1).padStart(2, '0')} / {String(filteredExhibits.length).padStart(2, '0')}
+                {String(safeIndex + 1).padStart(2, '0')} / {String(allExhibits.length).padStart(2, '0')}
               </span>
 
               <button
                 type="button"
-                disabled={safeIndex >= filteredExhibits.length - 1}
-                onClick={() => setActiveIndex((prev) => Math.min(filteredExhibits.length - 1, prev + 1))}
+                disabled={safeIndex >= allExhibits.length - 1}
+                onClick={() => setActiveIndex((prev) => Math.min(allExhibits.length - 1, prev + 1))}
                 className="inline-flex items-center gap-1.5 px-3.5 py-2 bg-[#CCFF00] text-black text-xs font-black uppercase tracking-wider border-2 border-black shadow-[2px_2px_0px_#000] disabled:opacity-40 cursor-pointer disabled:cursor-not-allowed"
               >
                 <span>Next</span>
@@ -436,11 +386,10 @@ export default function GallerySection({ projects }: GallerySectionProps) {
         <m.div
           className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"
           initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, margin: '-60px' }}
+          animate="visible"
           variants={containerVariants}
         >
-          {filteredProjects.map((project) => (
+          {projects.map((project) => (
             <ProjectCard
               key={project.id}
               project={project}
