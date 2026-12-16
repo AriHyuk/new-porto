@@ -1,14 +1,13 @@
 'use client';
 
-import { FaGithub, FaLinkedin, FaTwitter, FaInstagram } from 'react-icons/fa';
+import { FaGithub, FaLinkedin, FaInstagram } from 'react-icons/fa';
 import { HiEnvelope, HiMapPin, HiArrowUp } from 'react-icons/hi2';
 import { FiExternalLink } from 'react-icons/fi';
 
 const socialLinks = [
   { icon: <FaInstagram />, href: 'https://instagram.com/ariawaludin', label: 'Instagram', hoverColor: 'hover:bg-[#FF4D00]' },
-  { icon: <FaTwitter />, href: 'https://twitter.com/ariawaludin', label: 'Twitter', hoverColor: 'hover:bg-[#2B5CE6]' },
   { icon: <FaLinkedin />, href: 'https://linkedin.com/in/ariawaludin', label: 'LinkedIn', hoverColor: 'hover:bg-[#2B5CE6]' },
-  { icon: <FaGithub />, href: 'https://github.com/ariawaludin', label: 'GitHub', hoverColor: 'hover:bg-[#CCFF00]' },
+  { icon: <FaGithub />, href: 'https://github.com/AriHyuk', label: 'GitHub', hoverColor: 'hover:bg-[#CCFF00]' },
 ];
 
 const quickLinks = [

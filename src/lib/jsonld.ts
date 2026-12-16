@@ -36,7 +36,6 @@ export function getRootJsonLd() {
         sameAs: [
           'https://github.com/AriHyuk',
           'https://linkedin.com/in/ariawaludin',
-          'https://twitter.com/arihyuk',
         ],
         knowsAbout: [
           'Fullstack Development',

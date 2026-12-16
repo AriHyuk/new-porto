@@ -86,9 +86,9 @@ interface SkillIconProps {
 // Brand Colors Mapping
 export const skillColors: Record<string, string> = {
   react: '#61DAFB',
-  nextjs: '#ffffff',
-  next: '#ffffff',
-  'next.js': '#ffffff',
+  nextjs: 'currentColor',
+  next: 'currentColor',
+  'next.js': 'currentColor',
   node: '#339933',
   nodejs: '#339933',
   'node.js': '#339933',

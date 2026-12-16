@@ -14,6 +14,7 @@ interface SkillsTabProps {
 }
 
 function SkillCard({ skill }: { skill: Skill }) {
+  const iconColor = getSkillColor(skill.icon_key);
   return (
     <m.div
       initial={{ opacity: 0, scale: 0.85 }}
@@ -26,8 +27,8 @@ function SkillCard({ skill }: { skill: Skill }) {
         {/* Icon container */}
         <div className="relative group/icon">
           <div
-            className="relative w-12 h-12 flex items-center justify-center bg-white dark:bg-black border-2 border-black dark:border-white transition-transform duration-150 group-hover:scale-110 shadow-[2px_2px_0px_rgba(0,0,0,1)] dark:shadow-[2px_2px_0px_rgba(255,255,255,0.5)]"
-            style={{ color: getSkillColor(skill.icon_key) }}
+            className="relative w-12 h-12 flex items-center justify-center bg-white dark:bg-black text-black dark:text-white border-2 border-black dark:border-white transition-transform duration-150 group-hover:scale-110 shadow-[2px_2px_0px_rgba(0,0,0,1)] dark:shadow-[2px_2px_0px_rgba(255,255,255,0.5)]"
+            style={iconColor === 'currentColor' ? undefined : { color: iconColor }}
           >
             <SkillIcon iconKey={skill.icon_key} className="text-2xl" />
           </div>

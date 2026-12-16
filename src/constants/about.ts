@@ -1,5 +1,5 @@
 import { IconType } from 'react-icons';
-import { FaGithub, FaLinkedin, FaTwitter, FaEnvelope, FaMapMarkerAlt, FaPhone } from 'react-icons/fa';
+import { FaGithub, FaLinkedin, FaEnvelope, FaMapMarkerAlt, FaPhone } from 'react-icons/fa';
 
 export interface SocialLink {
   icon: IconType;
@@ -43,12 +43,6 @@ export const socialLinks: SocialLink[] = [
     url: 'https://linkedin.com/in/ariawaludin',
     label: 'LinkedIn',
     color: 'hover:text-blue-600',
-  },
-  {
-    icon: FaTwitter,
-    url: 'https://twitter.com/arihyuk',
-    label: 'Twitter',
-    color: 'hover:text-blue-400',
   },
 ];
 
