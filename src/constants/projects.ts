@@ -27,6 +27,85 @@ export const projectsData: Project[] = [
     demo_url: 'https://diklat.bsn.go.id/',
     repo_url: null,
     sort_order: 1,
+    engineering_artifacts: {
+      summary_note:
+        'Representative excerpts below are anonymized to protect institutional privacy and internal infrastructure. Full redacted walkthroughs are available during technical interviews.',
+      artifact_badges: [
+        '380+ PHPUnit Tests',
+        'Playwright E2E',
+        'UAT Test Matrix',
+        'PRDs & ADRs',
+        'Postman Collection',
+        'Deployment Runbook',
+      ],
+      adrs: [
+        {
+          code: 'ADR-01',
+          title: 'Route-Level Code Splitting & Manual Vendor Chunking',
+          context:
+            'Initial SPA bundle reached 4.64 MB, causing slow initial loads on public mobile connections.',
+          decision:
+            'Split heavy admin editors, charting, and PDF modules behind lazy route boundaries with Rollup manualChunks.',
+          tradeoff:
+            'Slightly more chunk requests on first admin navigation, in exchange for a 97% smaller initial bundle (108 KB).',
+        },
+        {
+          code: 'ADR-02',
+          title: 'Private Storage Proxy for Sensitive Records & Signatures',
+          context:
+            'Participant documents and instructor signatures needed strict access boundaries rather than direct web-accessible URLs.',
+          decision:
+            'Moved sensitive files to private disk storage served only through authenticated, role-verified streaming controllers.',
+          tradeoff:
+            'Adds minor application-layer streaming overhead per download, offset by strict RBAC isolation and zero direct URL exposure.',
+        },
+      ],
+      test_cases: [
+        {
+          id: 'TC-AUTH-01',
+          area: 'RBAC & Isolation',
+          scenario:
+            "Non-admin account attempts to access restricted management endpoints or another participant's record",
+          expected: 'Request blocked with HTTP 403 and no private payload exposed',
+          layer: 'PHPUnit',
+        },
+        {
+          id: 'TC-FILE-01',
+          area: 'Private Storage',
+          scenario:
+            'Unauthenticated client requests sensitive participant document or digital signature asset',
+          expected: 'Direct public access denied; served only via authorized protected route',
+          layer: 'PHPUnit',
+        },
+        {
+          id: 'TC-EXAM-01',
+          area: 'Assessment Engine',
+          scenario:
+            'Participant submits objective & essay exam within configured schedule window and weight total',
+          expected:
+            'Score computed accurately, attempt locked, and instructor review queue updated',
+          layer: 'PHPUnit',
+        },
+        {
+          id: 'TC-CERT-01',
+          area: 'Survey Gate',
+          scenario:
+            'Participant attempts to download completion certificate before completing mandatory evaluation survey',
+          expected:
+            'Download blocked until survey is submitted, then unlocked automatically',
+          layer: 'Playwright',
+        },
+        {
+          id: 'TC-PERF-01',
+          area: 'Bundle & Load',
+          scenario:
+            'Cold page load on public training catalog after Vite/Rollup chunk splitting',
+          expected:
+            'Initial JS payload stays near ~108 KB while heavy admin modules load on demand',
+          layer: 'UAT',
+        },
+      ],
+    },
     created_at: '2026-12-15T00:00:00.000Z',
   },
   {
@@ -54,6 +133,66 @@ export const projectsData: Project[] = [
     demo_url: 'https://sijafung.bsn.go.id/',
     repo_url: null,
     sort_order: 2,
+    engineering_artifacts: {
+      summary_note:
+        'Excerpts are anonymized to protect institutional infrastructure and storage configuration. Redacted technical documentation samples are available during interviews.',
+      artifact_badges: [
+        'PHPUnit Feature Tests',
+        'MinIO/S3 Stream Proxy',
+        'Pusdatin Deployment Guide',
+        'Technical Docs',
+      ],
+      adrs: [
+        {
+          code: 'ADR-01',
+          title: 'Application-Layer Media & Document Streaming Proxy',
+          context:
+            'Internal MinIO/S3 object storage could not be exposed directly to public browsers under institutional network boundaries.',
+          decision:
+            'Implemented dedicated Laravel stream and download proxy endpoints backed by Flysystem S3 with PHPUnit feature coverage.',
+          tradeoff:
+            'Application tier handles media streaming I/O, while internal storage stays isolated behind the firewall with consistent headers.',
+        },
+      ],
+      test_cases: [
+        {
+          id: 'TC-STRM-01',
+          area: 'Media Proxy',
+          scenario:
+            'Browser requests published document or image stored in internal object storage',
+          expected:
+            'Backend streams asset with valid Content-Type headers without exposing internal bucket host',
+          layer: 'PHPUnit',
+        },
+        {
+          id: 'TC-STRM-02',
+          area: 'Download Safety',
+          scenario:
+            'Client requests missing object key or malformed path segment on media endpoint',
+          expected:
+            'Sanitized HTTP 404/400 response returned with zero internal storage error trace',
+          layer: 'PHPUnit',
+        },
+        {
+          id: 'TC-HLTH-01',
+          area: 'Production Readiness',
+          scenario:
+            'Temporary diagnostic views and probe routes audited prior to production handover',
+          expected:
+            'Only hardened production stream and download routes remain active',
+          layer: 'UAT',
+        },
+        {
+          id: 'TC-OPS-01',
+          area: 'Deployment Handover',
+          scenario:
+            'Infrastructure team provisions Laravel app and S3/MinIO environment following deployment guide',
+          expected:
+            'Fresh environment boots with verified storage connectivity and clean admin section views',
+          layer: 'UAT',
+        },
+      ],
+    },
     created_at: '2026-11-13T00:00:00.000Z',
   },
   {

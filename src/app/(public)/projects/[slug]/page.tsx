@@ -5,7 +5,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { Metadata } from 'next';
 import ProjectLinks from '@/components/Projects/ProjectLinks';
-import { FaArrowLeft, FaArrowRight, FaRocket, FaLightbulb, FaTools, FaPaperPlane } from 'react-icons/fa';
+import { FaArrowLeft, FaArrowRight, FaRocket, FaLightbulb, FaTools, FaPaperPlane, FaClipboardCheck, FaShieldAlt } from 'react-icons/fa';
 import { HiLightningBolt } from 'react-icons/hi';
 
 // Full static
@@ -201,6 +201,187 @@ export default async function ProjectDetailPage({ params }: PageProps) {
                         </div>
                       ))}
                     </div>
+                  </section>
+                )}
+
+                {/* Section: Engineering Artifacts & Sanitized QA */}
+                {project.engineering_artifacts && (
+                  <section className="pt-8 border-t-2 border-black dark:border-white space-y-6">
+                    <div className="flex flex-wrap items-center justify-between gap-3">
+                      <div className="flex items-center gap-2.5">
+                        <FaClipboardCheck className="text-black dark:text-white text-base" />
+                        <h2 className="text-[12px] font-black uppercase tracking-[0.2em] text-black dark:text-white border-b-2 border-black dark:border-white inline-block">
+                          ENGINEERING ARTIFACTS &amp; QA
+                        </h2>
+                      </div>
+                      <span className="text-[10px] font-black uppercase tracking-widest px-2.5 py-1 bg-[#CCFF00] text-black border-2 border-black shadow-[2px_2px_0px_rgba(0,0,0,1)]">
+                        Sanitized Excerpts
+                      </span>
+                    </div>
+
+                    {project.engineering_artifacts.summary_note && (
+                      <div className="flex items-start gap-3 p-4 bg-[#F5F0E8] dark:bg-[#14161f] border-2 border-black dark:border-white">
+                        <FaShieldAlt className="text-[#2B5CE6] dark:text-[#5b82ff] text-sm mt-0.5 shrink-0" />
+                        <p className="text-xs font-bold text-gray-800 dark:text-gray-200 leading-relaxed">
+                          {project.engineering_artifacts.summary_note}
+                        </p>
+                      </div>
+                    )}
+
+                    {project.engineering_artifacts.artifact_badges &&
+                      project.engineering_artifacts.artifact_badges.length > 0 && (
+                        <div className="flex flex-wrap gap-2">
+                          {project.engineering_artifacts.artifact_badges.map((badge) => (
+                            <span
+                              key={badge}
+                              className="px-3 py-1 bg-white dark:bg-black text-black dark:text-white text-[10px] font-black uppercase tracking-wider border-2 border-black dark:border-white shadow-[2px_2px_0px_rgba(0,0,0,1)] dark:shadow-[2px_2px_0px_rgba(255,255,255,0.4)]"
+                            >
+                              {badge}
+                            </span>
+                          ))}
+                        </div>
+                      )}
+
+                    {project.engineering_artifacts.adrs &&
+                      project.engineering_artifacts.adrs.length > 0 && (
+                        <div className="space-y-4">
+                          <h3 className="text-[11px] font-black uppercase tracking-[0.18em] text-black dark:text-white">
+                            Architecture Decisions (ADR Summary)
+                          </h3>
+                          <div className="grid grid-cols-1 gap-4">
+                            {project.engineering_artifacts.adrs.map((adr) => (
+                              <div
+                                key={adr.code}
+                                className="p-4 sm:p-5 bg-white dark:bg-black border-2 border-black dark:border-white shadow-[4px_4px_0px_rgba(0,0,0,1)] dark:shadow-[4px_4px_0px_rgba(255,255,255,0.35)] space-y-2.5"
+                              >
+                                <div className="flex flex-wrap items-center gap-2.5">
+                                  <span className="px-2 py-0.5 bg-[#2B5CE6] text-white text-[10px] font-black font-mono uppercase tracking-widest border border-black dark:border-white">
+                                    {adr.code}
+                                  </span>
+                                  <h4 className="text-sm sm:text-base font-black text-black dark:text-white">
+                                    {adr.title}
+                                  </h4>
+                                </div>
+                                <dl className="space-y-1.5 text-xs sm:text-sm">
+                                  <div className="flex flex-col sm:flex-row sm:gap-2">
+                                    <dt className="font-black uppercase tracking-wider text-black/70 dark:text-white/70 shrink-0 sm:w-24">
+                                      Context:
+                                    </dt>
+                                    <dd className="text-gray-800 dark:text-gray-200 font-medium">
+                                      {adr.context}
+                                    </dd>
+                                  </div>
+                                  <div className="flex flex-col sm:flex-row sm:gap-2">
+                                    <dt className="font-black uppercase tracking-wider text-black/70 dark:text-white/70 shrink-0 sm:w-24">
+                                      Decision:
+                                    </dt>
+                                    <dd className="text-gray-800 dark:text-gray-200 font-medium">
+                                      {adr.decision}
+                                    </dd>
+                                  </div>
+                                  <div className="flex flex-col sm:flex-row sm:gap-2">
+                                    <dt className="font-black uppercase tracking-wider text-[#FF4D00] shrink-0 sm:w-24">
+                                      Trade-off:
+                                    </dt>
+                                    <dd className="text-gray-800 dark:text-gray-200 font-medium">
+                                      {adr.tradeoff}
+                                    </dd>
+                                  </div>
+                                </dl>
+                              </div>
+                            ))}
+                          </div>
+                        </div>
+                      )}
+
+                    {project.engineering_artifacts.test_cases &&
+                      project.engineering_artifacts.test_cases.length > 0 && (
+                        <div className="space-y-4">
+                          <h3 className="text-[11px] font-black uppercase tracking-[0.18em] text-black dark:text-white">
+                            Sanitized QA &amp; Verification Matrix
+                          </h3>
+
+                          {/* Desktop Table */}
+                          <div className="hidden md:block border-2 border-black dark:border-white shadow-[4px_4px_0px_rgba(0,0,0,1)] dark:shadow-[4px_4px_0px_rgba(255,255,255,0.3)] overflow-x-auto bg-white dark:bg-black">
+                            <table className="w-full text-left border-collapse">
+                              <thead>
+                                <tr className="bg-[#F5F0E8] dark:bg-[#14161f] border-b-2 border-black dark:border-white text-[10px] font-black uppercase tracking-widest text-black dark:text-white">
+                                  <th className="py-3 px-3 whitespace-nowrap">ID</th>
+                                  <th className="py-3 px-3 whitespace-nowrap">Area</th>
+                                  <th className="py-3 px-3">Scenario</th>
+                                  <th className="py-3 px-3">Expected Outcome</th>
+                                  <th className="py-3 px-3 whitespace-nowrap">Layer</th>
+                                </tr>
+                              </thead>
+                              <tbody className="divide-y divide-black/20 dark:divide-white/20 text-xs">
+                                {project.engineering_artifacts.test_cases.map((tc) => (
+                                  <tr key={tc.id} className="align-top">
+                                    <td className="py-3 px-3 font-mono font-black text-black dark:text-white whitespace-nowrap">
+                                      {tc.id}
+                                    </td>
+                                    <td className="py-3 px-3 font-bold text-black dark:text-white whitespace-nowrap">
+                                      {tc.area}
+                                    </td>
+                                    <td className="py-3 px-3 text-gray-800 dark:text-gray-200 font-medium leading-relaxed">
+                                      {tc.scenario}
+                                    </td>
+                                    <td className="py-3 px-3 text-gray-800 dark:text-gray-200 font-medium leading-relaxed">
+                                      {tc.expected}
+                                    </td>
+                                    <td className="py-3 px-3 whitespace-nowrap">
+                                      <div className="flex items-center gap-1.5">
+                                        <span className="px-2 py-0.5 bg-[#F5F0E8] dark:bg-[#1a1c23] text-black dark:text-white text-[10px] font-black uppercase border border-black dark:border-white">
+                                          {tc.layer}
+                                        </span>
+                                        <span className="px-2 py-0.5 bg-[#CCFF00] text-black text-[10px] font-black uppercase border border-black">
+                                          PASS
+                                        </span>
+                                      </div>
+                                    </td>
+                                  </tr>
+                                ))}
+                              </tbody>
+                            </table>
+                          </div>
+
+                          {/* Mobile Stacked Cards */}
+                          <div className="md:hidden space-y-3">
+                            {project.engineering_artifacts.test_cases.map((tc) => (
+                              <div
+                                key={tc.id}
+                                className="p-4 bg-white dark:bg-black border-2 border-black dark:border-white shadow-[3px_3px_0px_rgba(0,0,0,1)] dark:shadow-[3px_3px_0px_rgba(255,255,255,0.3)] space-y-2"
+                              >
+                                <div className="flex flex-wrap items-center justify-between gap-2">
+                                  <div className="flex items-center gap-2">
+                                    <span className="font-mono text-xs font-black text-black dark:text-white">
+                                      {tc.id}
+                                    </span>
+                                    <span className="text-[11px] font-bold text-black/70 dark:text-white/70">
+                                      · {tc.area}
+                                    </span>
+                                  </div>
+                                  <div className="flex items-center gap-1.5">
+                                    <span className="px-2 py-0.5 bg-[#F5F0E8] dark:bg-[#1a1c23] text-black dark:text-white text-[10px] font-black uppercase border border-black dark:border-white">
+                                      {tc.layer}
+                                    </span>
+                                    <span className="px-2 py-0.5 bg-[#CCFF00] text-black text-[10px] font-black uppercase border border-black">
+                                      PASS
+                                    </span>
+                                  </div>
+                                </div>
+                                <p className="text-xs font-medium text-gray-800 dark:text-gray-200 leading-relaxed">
+                                  <span className="font-black text-black dark:text-white">Scenario: </span>
+                                  {tc.scenario}
+                                </p>
+                                <p className="text-xs font-medium text-gray-800 dark:text-gray-200 leading-relaxed">
+                                  <span className="font-black text-black dark:text-white">Expected: </span>
+                                  {tc.expected}
+                                </p>
+                              </div>
+                            ))}
+                          </div>
+                        </div>
+                      )}
                   </section>
                 )}
 
